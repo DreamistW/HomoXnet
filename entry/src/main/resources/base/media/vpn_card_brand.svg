@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160">
+  <defs>
+    <linearGradient id="ring" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0" stop-color="#43E1F2"/>
+      <stop offset="1" stop-color="#1559D6"/>
+    </linearGradient>
+    <linearGradient id="node" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0" stop-color="#F2FCFF"/>
+      <stop offset="1" stop-color="#79CFF8"/>
+    </linearGradient>
+  </defs>
+  <g fill="none" stroke="#298DCB">
+    <circle cx="80" cy="80" r="71" stroke-width="1.5" opacity=".22"/>
+    <circle cx="80" cy="80" r="62" stroke-width="1.5" opacity=".4"/>
+  </g>
+  <g fill="#62D6F0" stroke="#157DCE" stroke-width="1.25">
+    <circle cx="125" cy="37" r="2.25"/>
+    <circle cx="33" cy="121" r="2.25"/>
+  </g>
+  <path d="M80 37 43 78 80 73l37 5L80 37v61" fill="none" stroke="#1479CA"
+    stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M80 37 43 78 80 73l37 5L80 37v61" fill="none" stroke="#9FEAFF"
+    stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <g fill="url(#node)" stroke="url(#ring)" stroke-width="3.5">
+    <circle cx="80" cy="37" r="9.5"/>
+    <circle cx="43" cy="78" r="9.5"/>
+    <circle cx="80" cy="73" r="10.5"/>
+    <circle cx="117" cy="78" r="9.5"/>
+  </g>
+  <circle cx="80" cy="111" r="10.5" fill="none" stroke="#1559D6" stroke-width="5"/>
+  <circle cx="80" cy="111" r="10.5" fill="none" stroke="url(#ring)" stroke-width="2.25"/>
+</svg>

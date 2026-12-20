@@ -1,0 +1,1626 @@
+{
+  "string": [
+    { "name": "ui_tailnet_custom_dns", "value": "Custom DNS" },
+    { "name": "ui_tailnet_dns_address_or_hostname", "value": "IP address or hostname" },
+    { "name": "ui_tailnet_dns_invalid", "value": "Enter a valid DNS IP address or hostname" },
+    { "name": "ui_tailnet_dns_unresolved", "value": "Could not resolve the custom DNS hostname" },
+    { "name": "ui_taildrop_inbox", "value": "Inbox" },
+    { "name": "ui_taildrop_notifications", "value": "Receive notifications" },
+    { "name": "ui_taildrop_notifications_description", "value": "Send a notification when a new file arrives from your tailnet" },
+    { "name": "ui_taildrop_notifications_save_failed", "value": "Couldn't save the notification setting. Try again" },
+    { "name": "ui_taildrop_notifications_settings_failed", "value": "Couldn't open system notification settings" },
+    { "name": "taildrop_notification_title", "value": "New file received" },
+    { "name": "taildrop_notification_body", "value": "Open the inbox to view it" },
+    { "name": "ui_taildrop_send_file", "value": "Send files" },
+    { "name": "ui_taildrop_recipient", "value": "Recipient" },
+    { "name": "ui_taildrop_select_node", "value": "Select a device" },
+    { "name": "ui_taildrop_online_unavailable", "value": "Online · Can't receive files" },
+    { "name": "ui_taildrop_send", "value": "Send" },
+    { "name": "ui_taildrop_pick_images", "value": "Select images" },
+    { "name": "ui_taildrop_pick_files", "value": "Select files" },
+    { "name": "ui_taildrop_paste", "value": "Paste" },
+    { "name": "ui_taildrop_queued", "value": "Pending" },
+    { "name": "ui_taildrop_file_list", "value": "File list" },
+    { "name": "ui_taildrop_sending", "value": "Sending" },
+    { "name": "ui_taildrop_cancelled", "value": "Cancelled" },
+    { "name": "ui_taildrop_sent", "value": "Sent" },
+    { "name": "ui_taildrop_progress", "value": "Sent %s/%s" },
+    { "name": "ui_taildrop_failed", "value": "Failed" },
+    { "name": "ui_taildrop_send_failed", "value": "Could not send the file" },
+    { "name": "ui_taildrop_recipient_list_failed", "value": "Could not load recipients" },
+    { "name": "ui_taildrop_no_recipient", "value": "No recipients available" },
+    { "name": "ui_taildrop_add_failed", "value": "Could not add files to send" },
+    { "name": "ui_taildrop_queue_limit", "value": "You can send up to 99 files" },
+    { "name": "ui_taildrop_pasted_text", "value": "Pasted text %s" },
+    { "name": "ui_taildrop_pasted_image", "value": "Pasted image %s" },
+    { "name": "ui_taildrop_clipboard_empty", "value": "The clipboard has no content to send" },
+    { "name": "ui_taildrop_remove", "value": "Remove" },
+    { "name": "ui_view_connection_error", "value": "View connection error" },
+    { "name": "ui_view_account_warning", "value": "View account warning" },
+    { "name": "ui_taildrop_retry_remaining", "value": "Retry remaining" },
+    { "name": "ui_taildrop_cancel_failed", "value": "Could not cancel sending" },
+    { "name": "ui_taildrop_cancel_confirm", "value": "Cancel sending?" },
+    { "name": "ui_taildrop_cancel_body", "value": "Files are still being sent. Cancel sending and go back?" },
+    { "name": "ui_taildrop_continue", "value": "Keep sending" },
+    { "name": "ui_taildrop_cancel_and_back", "value": "Cancel and go back" },
+    { "name": "ui_taildrop_open", "value": "Open" },
+    { "name": "ui_taildrop_save_as", "value": "Save as" },
+    { "name": "ui_taildrop_clear", "value": "Clear" },
+    { "name": "ui_taildrop_clear_history", "value": "Clear history" },
+    { "name": "ui_taildrop_clear_body", "value": "Delete all history and its cached files?" },
+    { "name": "ui_taildrop_missing_file", "value": "File not found. The cache may have been cleared" },
+    { "name": "ui_taildrop_read_inbox_failed", "value": "Could not load the inbox" },
+    { "name": "ui_taildrop_open_failed", "value": "Could not open the file" },
+    { "name": "ui_taildrop_save_failed", "value": "Could not save the copy" },
+    { "name": "ui_taildrop_delete_file_confirm", "value": "Delete “%s”?" },
+    { "name": "ui_taildrop_clear_failed", "value": "Could not clear the history" },
+    { "name": "ui_taildrop_inbox_empty", "value": "No received files" },
+    { "name": "ui_tailnet_auth_key_note", "value": "This app does not save auth keys. If you use a temporary auth key, you will need to authorize again after disconnecting." },
+    { "name": "ui_desktop_card_added", "value": "Added" },
+    { "name": "ui_desktop_card_title", "value": "Add desktop card" },
+    { "name": "ui_could_not_open_desktop_card_manager", "value": "Could not open desktop card manager" },
+    { "name": "ui_tailnet_add_success", "value": "Account added" },
+    { "name": "ui_tailnet_authorization_in_progress", "value": "Authorization is already in progress. Try again shortly" },
+    { "name": "ui_tailnet_add_failed", "value": "Could not add the account. Try again" },
+    {
+      "name": "ui_follow_system",
+      "value": "Follow system"
+    },
+    {
+      "name": "ui_light",
+      "value": "Light"
+    },
+    {
+      "name": "ui_dark",
+      "value": "Dark"
+    },
+    {
+      "name": "ui_interface_color",
+      "value": "Interface color"
+    },
+    {
+      "name": "ui_interface_language",
+      "value": "Interface language"
+    },
+    {
+      "name": "ui_simplified_chinese",
+      "value": "Simplified Chinese"
+    },
+    {
+      "name": "ui_english",
+      "value": "English"
+    },
+    {
+      "name": "ui_could_not_save_language_please_try_again",
+      "value": "Could not save language. Please try again."
+    },
+    {
+      "name": "ui_settings",
+      "value": "Settings"
+    },
+    {
+      "name": "ui_general",
+      "value": "General"
+    },
+    {
+      "name": "ui_about",
+      "value": "About"
+    },
+    {
+      "name": "ui_keep_running_in_background",
+      "value": "Keep running in background"
+    },
+    {
+      "name": "ui_keep_the_app_running_with_a_visible_transfer_notification_dismissing_i",
+      "value": "Keep the app running with a connection timer notification. Dismissing it or heavy system load may disconnect the VPN."
+    },
+    {
+      "name": "ui_request_again",
+      "value": "Request again"
+    },
+    {
+      "name": "ui_could_not_save_background_setting_please_try_again",
+      "value": "Could not save background setting. Please try again."
+    },
+    {
+      "name": "ui_tailscale_settings",
+      "value": "Tailscale settings"
+    },
+    {
+      "name": "ui_wireguard_settings",
+      "value": "WireGuard settings"
+    },
+    {
+      "name": "ui_diagnostics",
+      "value": "Diagnostics"
+    },
+    {
+      "name": "ui_open_source_licenses",
+      "value": "Open source licenses"
+    },
+    {
+      "name": "ui_github_project",
+      "value": "GitHub project"
+    },
+    {
+      "name": "ui_github_issues",
+      "value": "Report an issue"
+    },
+    {
+      "name": "ui_app_version",
+      "value": "App version"
+    },
+    {
+      "name": "ui_could_not_open_github",
+      "value": "Could not open GitHub"
+    },
+    {
+      "name": "ui_go_standard_library",
+      "value": "Go standard library"
+    },
+    {
+      "name": "ui_view_license",
+      "value": "View license ›"
+    },
+    {
+      "name": "ui_could_not_open_license",
+      "value": "Could not open license"
+    },
+    {
+      "name": "ui_main_open_source_components_and_their_licenses_select_a_component_to_v",
+      "value": "Main open source components and their licenses. Select a component to view its license."
+    },
+    {
+      "name": "ui_disconnected",
+      "value": "Disconnected"
+    },
+    {
+      "name": "ui_connecting",
+      "value": "Connecting"
+    },
+    {
+      "name": "ui_connected",
+      "value": "Connected"
+    },
+    {
+      "name": "ui_connection_failed",
+      "value": "Connection failed"
+    },
+    {
+      "name": "ui_wireguard_not_started",
+      "value": "Not started"
+    },
+    {
+      "name": "ui_wireguard_started",
+      "value": "Started"
+    },
+    {
+      "name": "ui_wireguard_start_failed",
+      "value": "Start failed"
+    },
+    {
+      "name": "ui_tunnel_error",
+      "value": "Error"
+    },
+    {
+      "name": "ui_tailscale_is_active_turn_on_the_switch_to_use_wireguard",
+      "value": "Tailscale is active. Turn on the switch to use WireGuard."
+    },
+    {
+      "name": "ui_wireguard_is_active_turn_on_the_switch_to_use_tailscale",
+      "value": "WireGuard is active. Turn on the switch to use Tailscale."
+    },
+    {
+      "name": "ui_sign_in_to_use_tailscale",
+      "value": "Sign in to use Tailscale"
+    },
+    {
+      "name": "ui_sign_in_through_your_browser_or_authenticate_with_an_auth_key",
+      "value": "Sign in through your browser or authenticate with an auth key."
+    },
+    {
+      "name": "ui_browser_sign_in",
+      "value": "Browser sign-in"
+    },
+    {
+      "name": "ui_opening",
+      "value": "Opening…"
+    },
+    {
+      "name": "ui_use_auth_key",
+      "value": "Use auth key"
+    },
+    {
+      "name": "ui_set_up_wireguard",
+      "value": "Set up WireGuard"
+    },
+    {
+      "name": "ui_enter_connection_details_or_import_a_conf_file",
+      "value": "Enter connection details or import a .conf file."
+    },
+    {
+      "name": "ui_enter_manually",
+      "value": "Enter manually"
+    },
+    {
+      "name": "ui_enter_connection_details",
+      "value": "Enter connection details"
+    },
+    {
+      "name": "ui_edit_connection_details",
+      "value": "Edit connection details"
+    },
+    {
+      "name": "ui_import_configuration",
+      "value": "Import configuration"
+    },
+    {
+      "name": "ui_add_tunnel",
+      "value": "Add Tunnel"
+    },
+    {
+      "name": "ui_add_wireguard_tunnel",
+      "value": "Add WireGuard Tunnel"
+    },
+    {
+      "name": "ui_edit",
+      "value": "Edit"
+    },
+    {
+      "name": "ui_manage_tunnels",
+      "value": "Manage tunnels"
+    },
+    {
+      "name": "ui_select_all",
+      "value": "Select all"
+    },
+    {
+      "name": "ui_deselect_all",
+      "value": "Deselect all"
+    },
+    {
+      "name": "ui_multi_select",
+      "value": "Multi-select"
+    },
+    {
+      "name": "ui_added_tunnels",
+      "value": "Added tunnels"
+    },
+    {
+      "name": "ui_delete_selected_tunnels_confirmation",
+      "value": "The selected tunnels will be deleted. Are you sure?"
+    },
+    {
+      "name": "ui_required",
+      "value": "Required"
+    },
+    {
+      "name": "ui_tunnel_name_already_exists",
+      "value": "This tunnel name already exists. Choose another name"
+    },
+    {
+      "name": "ui_tunnel_name_is_required",
+      "value": "Tunnel name is required"
+    },
+    {
+      "name": "ui_delete_tunnel_confirmation",
+      "value": "Will delete tunnel “%s”. Are you sure?"
+    },
+    {
+      "name": "ui_import_name_dialog_description",
+      "value": "Configuration parsed. Enter the tunnel name."
+    },
+    {
+      "name": "ui_optional_metric_range",
+      "value": "Optional, 0–65535"
+    },
+    {
+      "name": "ui_required_base64",
+      "value": "Required, Base64"
+    },
+    {
+      "name": "ui_required_address_example",
+      "value": "Required, e.g. 10.0.0.2/32"
+    },
+    {
+      "name": "ui_optional_base64",
+      "value": "Optional, Base64"
+    },
+    {
+      "name": "ui_required_endpoint_example",
+      "value": "Required, e.g. vpn.example.com:51820"
+    },
+    {
+      "name": "ui_required_cidr_lines",
+      "value": "Required, one CIDR per line"
+    },
+    {
+      "name": "ui_optional_dns_example",
+      "value": "Optional, e.g. 1.1.1.1"
+    },
+    {
+      "name": "ui_optional_suffix_lines",
+      "value": "Optional, one suffix per line"
+    },
+    {
+      "name": "ui_optional_seconds",
+      "value": "Optional, seconds"
+    },
+    {
+      "name": "ui_optional_mtu_range",
+      "value": "Optional, 576–1500"
+    },
+    {
+      "name": "ui_no_handshake_yet",
+      "value": "No handshake yet"
+    },
+    {
+      "name": "ui_exit_node",
+      "value": "Exit node"
+    },
+    {
+      "name": "ui_close",
+      "value": "Close"
+    },
+    {
+      "name": "ui_devices",
+      "value": "Devices"
+    },
+    {
+      "name": "ui_accept_subnet_routes",
+      "value": "Accept subnet routes"
+    },
+    {
+      "name": "ui_use_tailnet_dns",
+      "value": "Use Tailnet DNS"
+    },
+    {
+      "name": "ui_not_set",
+      "value": "Not set"
+    },
+    {
+      "name": "ui_could_not_save_network_setting_please_try_again",
+      "value": "Could not save network setting. Please try again."
+    },
+    {
+      "name": "ui_copy_ip",
+      "value": "Copy IP"
+    },
+    {
+      "name": "ui_ip_copied",
+      "value": "IP copied"
+    },
+    {
+      "name": "ui_online",
+      "value": "Online"
+    },
+    {
+      "name": "ui_offline",
+      "value": "Offline"
+    },
+    {
+      "name": "ui_no_devices",
+      "value": "No devices"
+    },
+    {
+      "name": "ui_testing",
+      "value": "Testing"
+    },
+    {
+      "name": "ui_test_connection",
+      "value": "Test connection"
+    },
+    {
+      "name": "ui_testing_round_of",
+      "value": "Testing (%s/%s)"
+    },
+    {
+      "name": "ui_test_completed_rounds",
+      "value": "Completed %s/%s"
+    },
+    {
+      "name": "ui_ping_timed_out",
+      "value": "Ping timed out"
+    },
+    {
+      "name": "ui_connection_test_failed",
+      "value": "Connection test failed"
+    },
+    {
+      "name": "ui_connection_path_direct",
+      "value": "Direct"
+    },
+    {
+      "name": "ui_connection_path_relay_s",
+      "value": "Relay (%s)"
+    },
+    {
+      "name": "ui_connection_path_peer_relay",
+      "value": "Peer relay"
+    },
+    {
+      "name": "ui_waiting_for_result",
+      "value": "Waiting for result"
+    },
+    {
+      "name": "ui_device_name",
+      "value": "Device name"
+    },
+    {
+      "name": "ui_could_not_save_device_name_please_try_again",
+      "value": "Could not save device name. Please try again."
+    },
+    {
+      "name": "ui_saved",
+      "value": "Saved"
+    },
+    {
+      "name": "ui_the_new_name_will_take_effect_on_the_next_connection",
+      "value": "The new name will take effect on the next connection."
+    },
+    {
+      "name": "ui_ok",
+      "value": "OK"
+    },
+    {
+      "name": "ui_could_not_save_lan_access_setting_please_try_again",
+      "value": "Could not save LAN access setting. Please try again."
+    },
+    {
+      "name": "ui_control_server",
+      "value": "Control server"
+    },
+    {
+      "name": "ui_official",
+      "value": "Official"
+    },
+    {
+      "name": "ui_custom",
+      "value": "Custom"
+    },
+    {
+      "name": "ui_server_address",
+      "value": "Server address"
+    },
+    {
+      "name": "ui_saving",
+      "value": "Saving…"
+    },
+    {
+      "name": "ui_save",
+      "value": "Save"
+    },
+    {
+      "name": "ui_allow_local_lan_access_with_an_exit_node",
+      "value": "Allow local LAN access with an exit node"
+    },
+    {
+      "name": "ui_sign_out_of_tailscale",
+      "value": "Sign out of Tailscale"
+    },
+    {
+      "name": "ui_sign_out",
+      "value": "Sign out"
+    },
+    {
+      "name": "ui_you_will_need_to_authenticate_again_to_connect_to_your_tailnet",
+      "value": "You will need to authenticate again to connect to your Tailnet."
+    },
+    {
+      "name": "ui_cancel",
+      "value": "Cancel"
+    },
+    {
+      "name": "ui_auth_key",
+      "value": "Auth key"
+    },
+    {
+      "name": "ui_please_enter_auth_key",
+      "value": "Please enter an authorization key"
+    },
+    {
+      "name": "ui_sign_in",
+      "value": "Sign in"
+    },
+    {
+      "name": "ui_enter_a_one_time_or_reusable_auth_key_the_app_does_not_store_the_key_s",
+      "value": "Enter a one-time or reusable auth key. The app does not store the key separately after submission."
+    },
+    {
+      "name": "ui_key_pair_generated",
+      "value": "Key pair generated"
+    },
+    {
+      "name": "ui_could_not_generate_key_pair",
+      "value": "Could not generate key pair"
+    },
+    {
+      "name": "ui_regenerate_key_pair",
+      "value": "Regenerate key pair"
+    },
+    {
+      "name": "ui_this_replaces_the_private_key_you_must_also_update_the_public_key_on_y",
+      "value": "This replaces the private key. You must also update the public key on your server."
+    },
+    {
+      "name": "ui_regenerate",
+      "value": "Regenerate"
+    },
+    {
+      "name": "ui_public_key_copied",
+      "value": "Public key copied"
+    },
+    {
+      "name": "ui_could_not_read_secure_configuration_unlock_the_device_and_try_again",
+      "value": "Could not read secure configuration. Unlock the device and try again."
+    },
+    {
+      "name": "ui_all_files",
+      "value": "All files (*.*)|.*"
+    },
+    {
+      "name": "ui_could_not_read_key_file",
+      "value": "Could not read key file"
+    },
+    {
+      "name": "ui_could_not_save_disconnect_wireguard_and_try_again",
+      "value": "Could not save. Disconnect WireGuard and try again."
+    },
+    {
+      "name": "ui_import_from_file",
+      "value": "Import from file"
+    },
+    {
+      "name": "ui_private_key",
+      "value": "Private key"
+    },
+    {
+      "name": "ui_generate_key_pair",
+      "value": "Generate key pair"
+    },
+    {
+      "name": "ui_copy",
+      "value": "Copy"
+    },
+    {
+      "name": "ui_ip_address",
+      "value": "IP address"
+    },
+    {
+      "name": "ui_e_g_10_0_0_2_32",
+      "value": "e.g. 10.0.0.2/32"
+    },
+    {
+      "name": "ui_peer_public_key",
+      "value": "Peer public key"
+    },
+    {
+      "name": "ui_preshared_key",
+      "value": "Preshared key"
+    },
+    {
+      "name": "ui_optional",
+      "value": "Optional"
+    },
+    {
+      "name": "ui_e_g_192_0_2_1_51820",
+      "value": "e.g. 192.0.2.1:51820"
+    },
+    {
+      "name": "ui_allowedips_one_cidr_per_line",
+      "value": "AllowedIPs (one CIDR per line)"
+    },
+    {
+      "name": "ui_e_g_0_0_0_0_0_0",
+      "value": "e.g. 0.0.0.0/0\n::/0"
+    },
+    {
+      "name": "ui_optional_e_g_1_1_1_1",
+      "value": "Optional, e.g. 1.1.1.1"
+    },
+    {
+      "name": "ui_seconds_default_25",
+      "value": "Seconds, default 25"
+    },
+    {
+      "name": "ui_576_1500_default_1420",
+      "value": "576–1500, default 1420"
+    },
+    {
+      "name": "ui_wireguard_connection_details",
+      "value": "WireGuard connection details"
+    },
+    {
+      "name": "ui_delete_wireguard_configuration",
+      "value": "Delete WireGuard configuration"
+    },
+    {
+      "name": "ui_this_deletes_the_connection_details_private_key_and_preshared_key_save",
+      "value": "This deletes the connection details, private key and preshared key saved on this device."
+    },
+    {
+      "name": "ui_delete",
+      "value": "Delete"
+    },
+    {
+      "name": "ui_could_not_delete_disconnect_wireguard_and_try_again",
+      "value": "Could not delete. Disconnect WireGuard and try again."
+    },
+    {
+      "name": "ui_wireguard_tunnel_added",
+      "value": "Tunnel added"
+    },
+    {
+      "name": "ui_wireguard_tunnel_removed",
+      "value": "Tunnel deleted"
+    },
+    {
+      "name": "ui_wireguard_tunnel_updated",
+      "value": "Tunnel updated"
+    },
+    {
+      "name": "ui_could_not_import_disconnect_wireguard_and_try_again",
+      "value": "Could not import. Disconnect WireGuard and try again."
+    },
+    {
+      "name": "ui_could_not_export_logs",
+      "value": "Could not export logs"
+    },
+    {
+      "name": "ui_unavailable",
+      "value": "Unavailable"
+    },
+    {
+      "name": "ui_ok_2",
+      "value": "OK"
+    },
+    {
+      "name": "ui_error",
+      "value": "Error"
+    },
+    {
+      "name": "ui_tailscale_core_version",
+      "value": "Tailscale core version"
+    },
+    {
+      "name": "ui_tailscale_core_status",
+      "value": "Tailscale core status"
+    },
+    {
+      "name": "ui_wireguard_core_version",
+      "value": "WireGuard core version"
+    },
+    {
+      "name": "ui_wireguard_core_status",
+      "value": "WireGuard core status"
+    },
+    {
+      "name": "ui_system_version",
+      "value": "System version"
+    },
+    {
+      "name": "ui_vpn_status",
+      "value": "VPN status"
+    },
+    {
+      "name": "ui_export_log_file",
+      "value": "Export log file"
+    },
+    {
+      "name": "ui_export",
+      "value": "Export"
+    },
+    {
+      "name": "ui_could_not_save_browser_sign_in_state_please_try_again",
+      "value": "Could not save browser sign-in state. Please try again."
+    },
+    {
+      "name": "ui_checking_browser_authorization_please_wait_or_continue_browser_sign_in",
+      "value": "Checking browser authorization. Please wait or continue browser sign-in."
+    },
+    {
+      "name": "ui_sign_in_link_request_timed_out_check_your_network_and_try_again",
+      "value": "Sign-in link request timed out. Check your network and try again."
+    },
+    {
+      "name": "ui_auth_key_is_invalid_or_expired_check_it_and_try_again",
+      "value": "Auth key is invalid or expired. Check it and try again."
+    },
+    {
+      "name": "ui_the_sign_in_service_returned_an_untrusted_authentication_link",
+      "value": "The sign-in service returned an untrusted authentication link"
+    },
+    {
+      "name": "ui_could_not_start_vpn",
+      "value": "Could not start VPN"
+    },
+    {
+      "name": "ui_vpn_startup_timed_out",
+      "value": "VPN startup timed out"
+    },
+    {
+      "name": "ui_could_not_open_browser_sign_in_please_try_again",
+      "value": "Could not open browser sign-in. Please try again."
+    },
+    {
+      "name": "ui_browser_sign_in_cancelled",
+      "value": "Browser sign-in cancelled"
+    },
+    {
+      "name": "ui_could_not_sign_out",
+      "value": "Could not sign out"
+    },
+    {
+      "name": "ui_vpn_cleanup_failed_restart_was_cancelled_please_try_disconnecting_agai",
+      "value": "VPN cleanup failed. Restart was cancelled. Please try disconnecting again."
+    },
+    {
+      "name": "ui_authorized_connecting",
+      "value": "Authorized. Connecting…"
+    },
+    {
+      "name": "ui_auth_key_verification_failed_check_your_key_and_network_then_try_again",
+      "value": "Auth key verification failed. Check your key and network, then try again."
+    },
+    {
+      "name": "ui_browser_authorization_failed_check_your_network_and_try_again",
+      "value": "Browser authorization failed. Check your network and try again."
+    },
+    {
+      "name": "ui_could_not_read_secure_configuration_unlock_the_device_and_reopen_the_a",
+      "value": "Could not read secure configuration. Unlock the device and reopen the app."
+    },
+    {
+      "name": "ui_disconnect_wireguard_and_wait_for_the_operation_to_finish",
+      "value": "Disconnect WireGuard and wait for the operation to finish"
+    },
+    {
+      "name": "ui_could_not_stop_wireguard_please_try_again",
+      "value": "Could not stop WireGuard. Please try again."
+    },
+    {
+      "name": "ui_could_not_start_wireguard",
+      "value": "Could not start WireGuard"
+    },
+    {
+      "name": "ui_wireguard_handshake_timed_out",
+      "value": "WireGuard handshake timed out"
+    },
+    {
+      "name": "ui_the_previous_vpn_could_not_stop_the_new_connection_was_cancelled_retur",
+      "value": "The previous VPN could not stop. The new connection was cancelled. Return to the previous protocol and try again."
+    },
+    {
+      "name": "ui_automatic_vpn_recovery_failed_please_reconnect",
+      "value": "Automatic VPN recovery failed. Please reconnect."
+    },
+    {
+      "name": "ui_invalid_private_key_use_a_nonzero_32_byte_base64_key",
+      "value": "Invalid private key. Use a nonzero 32-byte Base64 key."
+    },
+    {
+      "name": "ui_invalid_peer_public_key_use_a_nonzero_32_byte_base64_key",
+      "value": "Invalid peer public key. Use a nonzero 32-byte Base64 key."
+    },
+    {
+      "name": "ui_invalid_preshared_key",
+      "value": "Invalid preshared key"
+    },
+    {
+      "name": "ui_only_one_ipv4_or_ipv6_address_cidr_is_supported",
+      "value": "Only one IPv4 or IPv6 address (CIDR) is supported"
+    },
+    {
+      "name": "ui_endpoint_must_be_ipv4_port_or_ipv6_port",
+      "value": "Endpoint must be domain:port, IPv4:port or [IPv6]:port"
+    },
+    {
+      "name": "ui_allowedips_must_contain_comma_separated_ipv4_ipv6_cidrs",
+      "value": "AllowedIPs must contain comma-separated IPv4/IPv6 CIDRs"
+    },
+    {
+      "name": "ui_dns_supports_ipv4_ipv6_addresses_only_search_domains_are_unsupported",
+      "value": "DNS supports IPv4/IPv6 addresses only; search domains are unsupported"
+    },
+    {
+      "name": "ui_persistentkeepalive_must_be_between_0_and_65535",
+      "value": "PersistentKeepalive must be between 0 and 65535"
+    },
+    {
+      "name": "ui_mtu_must_be_between_576_and_1500",
+      "value": "MTU must be between 576 and 1500"
+    },
+    {
+      "name": "ui_mtu_must_be_at_least_1280_when_using_ipv6",
+      "value": "MTU must be at least 1280 when using IPv6"
+    },
+    {
+      "name": "ui_configuration_is_empty_too_large_or_contains_invalid_characters",
+      "value": "Configuration is empty, too large or contains invalid characters"
+    },
+    {
+      "name": "ui_only_one_interface_and_one_peer_are_supported",
+      "value": "Only one Interface and one Peer are supported"
+    },
+    {
+      "name": "ui_interface_must_appear_before_peer",
+      "value": "Interface must appear before Peer"
+    },
+    {
+      "name": "ui_wg_quick_shell_hooks_are_unsupported_import_cancelled",
+      "value": "wg-quick shell hooks are unsupported. Import cancelled."
+    },
+    {
+      "name": "ui_configuration_must_contain_interface_and_peer",
+      "value": "Configuration must contain Interface and Peer"
+    },
+    {
+      "name": "ui_configuration_file_must_contain_1_to_65536_bytes",
+      "value": "Configuration file must contain 1 to 65536 bytes"
+    },
+    {
+      "name": "ui_could_not_read_configuration_choose_a_valid_utf_8_configuration_file",
+      "value": "Could not read configuration. Choose a valid UTF-8 configuration file."
+    },
+    {
+      "name": "ui_configuration_exceeds_the_1024_byte_secure_storage_limit_reduce_the_nu",
+      "value": "Configuration exceeds the 1024-byte secure storage limit. Reduce the number of routes."
+    },
+    {
+      "name": "ui_could_not_write_secure_storage_the_original_configuration_is_preserved",
+      "value": "Could not write secure storage. The original configuration is preserved."
+    },
+    {
+      "name": "ui_could_not_write_secure_storage",
+      "value": "Could not write secure storage"
+    },
+    {
+      "name": "ui_could_not_read_secure_wireguard_configuration_unlock_the_device_and_tr",
+      "value": "Could not read secure WireGuard configuration. Unlock the device and try again."
+    },
+    {
+      "name": "ui_invalid_secure_wireguard_configuration_record",
+      "value": "Invalid secure WireGuard configuration record"
+    },
+    {
+      "name": "ui_could_not_delete_secure_configuration_please_try_again",
+      "value": "Could not delete secure configuration. Please try again."
+    },
+    {
+      "name": "ui_disabled",
+      "value": "Disabled"
+    },
+    {
+      "name": "ui_enabled_waiting_for_vpn_connection",
+      "value": "Enabled, waiting for VPN connection"
+    },
+    {
+      "name": "ui_enabled_waiting_for_vpn_ownership_confirmation",
+      "value": "Enabled, waiting for VPN ownership confirmation"
+    },
+    {
+      "name": "ui_requesting_system_background_task",
+      "value": "Requesting system background task"
+    },
+    {
+      "name": "ui_background_protection_cancelled_transfer_rate_too_low",
+      "value": "Background protection cancelled: transfer rate too low"
+    },
+    {
+      "name": "ui_background_protection_cancelled_transfer_progress_not_updated",
+      "value": "Background protection cancelled: transfer progress not updated"
+    },
+    {
+      "name": "ui_background_protection_paused_return_to_the_app_to_resume",
+      "value": "Background protection paused. Return to the app to resume."
+    },
+    {
+      "name": "ui_system_background_task_resumed",
+      "value": "System background task resumed"
+    },
+    {
+      "name": "ui_system_background_task_requested",
+      "value": "System background task requested"
+    },
+    {
+      "name": "ui_system_background_task_expired_please_request_again",
+      "value": "System background task expired. Please request again."
+    },
+    {
+      "name": "ui_could_not_release_system_background_task_please_try_again",
+      "value": "Could not release system background task. Please try again."
+    },
+    {
+      "name": "ui_service_connected",
+      "value": "Service connected"
+    },
+    {
+      "name": "ui_open_homoxnet",
+      "value": "Open HomoXnet"
+    },
+    {
+      "name": "ui_local_public_key_s",
+      "value": "Local public key: %s"
+    },
+    {
+      "name": "ui_line_s_unsupported_section",
+      "value": "Line %s: unsupported section"
+    },
+    {
+      "name": "ui_line_s_invalid_configuration_syntax",
+      "value": "Line %s: invalid configuration syntax"
+    },
+    {
+      "name": "ui_line_s_unsupported_field",
+      "value": "Line %s: unsupported field"
+    },
+    {
+      "name": "ui_line_s_duplicate_or_empty_field",
+      "value": "Line %s: duplicate or empty field"
+    },
+    {
+      "name": "ui_background_protection_cancelled_reason_s",
+      "value": "Background protection cancelled (reason %s)"
+    },
+    {
+      "name": "ui_could_not_request_or_query_background_task_error_s_please_try_again",
+      "value": "Could not request or query background task (error %s). Please try again."
+    },
+    {
+      "name": "ui_failed_s",
+      "value": "Failed: %s"
+    },
+    {
+      "name": "ui_security_patch_list",
+      "value": "Security patches"
+    },
+    {
+      "name": "ui_go_build_tools",
+      "value": "Go build tools"
+    },
+    {
+      "name": "ui_operation_failed",
+      "value": "Operation failed"
+    },
+    {
+      "name": "ui_exception_details",
+      "value": "Exception details:"
+    },
+    {
+      "name": "ui_error_acknowledge",
+      "value": "Got it"
+    },
+    {
+      "name": "ui_error_help_guidance",
+      "value": "Export the log from Settings - Developer diagnostics and attach it to a GitHub issue. Review it and remove sensitive information before submitting."
+    },
+    {
+      "name": "ui_connection_server_refused",
+      "value": "Could not connect to %s. The server refused the connection."
+    },
+    {
+      "name": "ui_connection_timeout_help",
+      "value": "The connection to %s timed out. Check your network and server status."
+    },
+    {
+      "name": "ui_connection_resolve_help",
+      "value": "Could not connect to %s. The server address could not be resolved."
+    },
+    {
+      "name": "ui_connection_generic_help",
+      "value": "Could not connect to %s. Check your network or server settings and try again."
+    },
+    {
+      "name": "ui_disconnect_failed",
+      "value": "Could not disconnect"
+    },
+    {
+      "name": "ui_connection_test_failed_help",
+      "value": "Connection test failed. Check the target node and your network."
+    },
+    {
+      "name": "ui_appearance_save_failed",
+      "value": "Could not save appearance settings. Please try again."
+    },
+    {
+      "name": "ui_wg_connected_edit_banner",
+      "value": "Connected tunnels cannot be edited or deleted; you can only add new tunnels."
+    },
+    {
+      "name": "ui_last_handshake_time",
+      "value": "Last handshake time: "
+    },
+    {
+      "name": "ui_tailnet_name",
+      "value": "Name"
+    },
+    {
+      "name": "ui_tailnet_choose_auth_method",
+      "value": "Choose an authorization method"
+    },
+    {
+      "name": "ui_tailnet_getting_login_link",
+      "value": "Getting the sign-in link. Complete sign-in in your browser."
+    },
+    {
+      "name": "ui_tailnet_login_link_failed",
+      "value": "Could not get the sign-in link. Check your network and try again."
+    },
+    {
+      "name": "ui_tailnet_browser_login_timed_out",
+      "value": "Browser sign-in timed out. Complete authorization in your browser and try again."
+    },
+    {
+      "name": "ui_tailnet_verifying_auth_key",
+      "value": "Verifying the authorization key"
+    },
+    {
+      "name": "ui_retry",
+      "value": "Retry"
+    },
+    {
+      "name": "ui_tailnet_authorization_failed",
+      "value": "Authorization failed. Please try again."
+    },
+    {
+      "name": "ui_tailnet_reauthorization_account_mismatch",
+      "value": "The authorized account does not match this tailnet. Reauthorize with the original tailnet account."
+    },
+    {
+      "name": "ui_tailnet_reauthorization_identity_unknown",
+      "value": "The original tailnet account ID could not be verified. Reauthorization failed."
+    },
+    {
+      "name": "ui_delete_tailnet",
+      "value": "Delete tailnet"
+    },
+    {
+      "name": "ui_delete_selected_tailnets_confirmation",
+      "value": "Delete the selected tailnets?"
+    },
+    {
+      "name": "ui_delete_tailnet_confirmation",
+      "value": "Delete tailnet “%s”?"
+    },
+    {
+      "name": "ui_tailnet_add",
+      "value": "Add"
+    },
+    {
+      "name": "ui_tailnet_manage",
+      "value": "Manage"
+    },
+    {
+      "name": "ui_tailnet_reauthorize",
+      "value": "Reauthorize"
+    },
+    {
+      "name": "ui_tailnet_unroute",
+      "value": "Do not route"
+    },
+    {
+      "name": "ui_tailnet_exit_unavailable",
+      "value": "Exit unavailable"
+    },
+    {
+      "name": "ui_tailnet_disconnect",
+      "value": "Disconnect"
+    },
+    {
+      "name": "ui_tailnet_auth_expired",
+      "value": "Authorization expired"
+    },
+    {
+      "name": "ui_tailnet_exit_disconnect_message",
+      "value": "Disconnecting this tailnet also disables the exit node. Public internet traffic will connect directly."
+    },
+    {
+      "name": "ui_tailnet_expiry_warning",
+      "value": "The node key expires in less than 7 days. Use Reauthorize to renew it."
+    },
+    {
+      "name": "ui_manage_tailnets",
+      "value": "Manage tailnets"
+    },
+    {
+      "name": "ui_add_tailnet",
+      "value": "Add tailnet"
+    },
+    {
+      "name": "ui_added_tailnets",
+      "value": "Added tailnets"
+    },
+    {
+      "name": "ui_tailnet_node_key_expired",
+      "value": "The node key has expired"
+    },
+    {
+      "name": "ui_tailnet_relogin_required",
+      "value": "This device needs to sign in again; revocation or expiry could not be confirmed"
+    },
+    {
+      "name": "ui_tailnet_authorization_unknown",
+      "value": "Authorization status is unknown"
+    },
+    {
+      "name": "ui_account_id",
+      "value": "Account ID"
+    },
+    {
+      "name": "ui_tailnet_reauthorization_required",
+      "value": "Reauthorization is required"
+    },
+    {
+      "name": "ui_tailnet_account_warning",
+      "value": "Account issue"
+    },
+    {
+      "name": "ui_all_selected_tailnet_keys_expired",
+      "value": "The node keys for all selected accounts have expired. Reauthorize them."
+    },
+    {
+      "name": "ui_selected_tailnet_connection_failures",
+      "value": "Selected account connection failures: %s"
+    },
+    {
+      "name": "ui_tailnet_login_expired_or_revoked",
+      "value": "Device sign-in expired or was revoked"
+    },
+    {
+      "name": "ui_tailnet_account_connection_failed_check_network",
+      "value": "Account connection failed. Check the network."
+    },
+    {
+      "name": "ui_tailnet_login_required_reason_unknown",
+      "value": "Sign in again. The specific failure reason is unknown."
+    },
+    {
+      "name": "ui_tailnet_tunnel_configuration_invalid",
+      "value": "Tunnel configuration validation failed"
+    },
+    {
+      "name": "ui_tailnet_control_server_resolve_failed",
+      "value": "Could not resolve the control server address"
+    },
+    {
+      "name": "ui_tailnet_account_connection_timed_out",
+      "value": "Connection timed out"
+    },
+    {
+      "name": "ui_tailnet_server_rejected_connection",
+      "value": "The server rejected the connection"
+    },
+    {
+      "name": "ui_relogin",
+      "value": "Sign in again"
+    },
+    {
+      "name": "ui_partial_account_connection_success",
+      "value": "Some accounts connected successfully"
+    },
+    {
+      "name": "ui_selected_tailnet_login_failed",
+      "value": "Selected accounts could not sign in"
+    },
+    {
+      "name": "ui_selected_tailnet_connection_failed",
+      "value": "Selected accounts could not connect"
+    },
+    {
+      "name": "ui_existing_tailnet_authorization_valid",
+      "value": "This account already exists and its authorization is valid"
+    },
+    {
+      "name": "ui_tailnet_account_info",
+      "value": "Account information"
+    },
+    {
+      "name": "ui_domain",
+      "value": "Domain"
+    },
+    {
+      "name": "ui_copy_domain",
+      "value": "Copy domain"
+    },
+    {
+      "name": "ui_domain_copied",
+      "value": "Domain copied"
+    },
+    {
+      "name": "ui_ipv4_address",
+      "value": "IPv4 address"
+    },
+    {
+      "name": "ui_ipv6_address",
+      "value": "IPv6 address"
+    },
+    {
+      "name": "ui_copy_ipv4_address",
+      "value": "Copy IPv4 address"
+    },
+    {
+      "name": "ui_copy_ipv6_address",
+      "value": "Copy IPv6 address"
+    },
+    {
+      "name": "ui_ipv4_address_copied",
+      "value": "IPv4 address copied"
+    },
+    {
+      "name": "ui_ipv6_address_copied",
+      "value": "IPv6 address copied"
+    },
+    {
+      "name": "ui_tailnet_exit_node_unavailable",
+      "value": "Exit node unavailable"
+    },
+    {
+      "name": "ui_tailnet_route_choice_failed",
+      "value": "Could not apply the route choice"
+    },
+    {
+      "name": "ui_wireguard_select_at_least_one_tunnel",
+      "value": "Select at least one WireGuard tunnel"
+    },
+    {
+      "name": "ui_tailnet_authorization_failed_title",
+      "value": "Authorization failed"
+    },
+    {
+      "name": "ui_tailnet_authorization_prepare_failed",
+      "value": "Could not prepare authorization"
+    },
+    {
+      "name": "ui_delete_failed",
+      "value": "Delete failed"
+    },
+    {
+      "name": "ui_exit_off",
+      "value": "Off"
+    },
+    {
+      "name": "ui_tunnel_not_found",
+      "value": "This tunnel no longer exists. It may have been deleted."
+    },
+    {
+      "name": "ui_metric_must_be_between_0_and_65535",
+      "value": "Metric must be an integer between 0 and 65535."
+    },
+    {
+      "name": "ui_required_e_g_192_0_2_1_51820",
+      "value": "Required, e.g. 192.0.2.1:51820"
+    },
+    {
+      "name": "ui_dns_domain_rules_one_suffix_per_line",
+      "value": "DNS domain rules (one suffix per line)"
+    },
+    {
+      "name": "ui_status_stale",
+      "value": "Status stale"
+    },
+    {
+      "name": "ui_configuration_error",
+      "value": "Configuration error"
+    },
+    {
+      "name": "ui_stopped",
+      "value": "Stopped"
+    },
+    {
+      "name": "ui_delete_wireguard_tunnel",
+      "value": "Delete WireGuard tunnel"
+    },
+    {
+      "name": "ui_could_not_apply_exit_node",
+      "value": "Could not apply the exit node setting"
+    },
+    {
+      "name": "ui_could_not_save_selection_please_try_again",
+      "value": "Could not save the selection. Please try again."
+    },
+    {
+      "name": "ui_could_not_save_active_page_please_try_again",
+      "value": "Could not remember the active protocol page. Please try again."
+    },
+    {
+      "name": "ui_tailnet_authorization_page_closed",
+      "value": "The authorization page was closed"
+    },
+    {
+      "name": "ui_tailnet_disconnect_timed_out",
+      "value": "Timed out disconnecting the account. Please try again."
+    },
+    {
+      "name": "ui_tailnet_invalid_authorization_parameters",
+      "value": "Invalid authorization parameters"
+    },
+    {
+      "name": "ui_tailnet_disconnect_before_reauthorizing",
+      "value": "Disconnect the tailnet that needs reauthorization first"
+    },
+    {
+      "name": "ui_tailnet_could_not_clean_authorization_session",
+      "value": "Could not clean up the authorization session"
+    },
+    {
+      "name": "ui_tailnet_authorization_failed_check_key",
+      "value": "Authorization failed. Check the authorization key and try again."
+    },
+    {
+      "name": "ui_tailnet_could_not_read_account_id",
+      "value": "Could not read the authorized account ID. Please try again."
+    },
+    {
+      "name": "ui_tailnet_could_not_clean_authorization_session_try_again",
+      "value": "Could not clean up the authorization session. Please try again."
+    },
+    {
+      "name": "ui_tailnet_deleted",
+      "value": "This tailnet has been deleted"
+    },
+    {
+      "name": "ui_tailnet_could_not_save_authorization_state",
+      "value": "Could not save the authorization state"
+    },
+    {
+      "name": "ui_tailnet_disconnect_single_account_first",
+      "value": "Disconnect the current single-account connection first"
+    },
+    {
+      "name": "ui_tailnet_turn_off_exit_node_first",
+      "value": "Turn off the exit node for this tailnet first"
+    },
+    {
+      "name": "ui_tailnet_candidates_changed",
+      "value": "The available tailnets changed. Choose again."
+    },
+    {
+      "name": "ui_tailnet_disconnect_and_uncheck_first",
+      "value": "Disconnect and uncheck this tailnet first"
+    },
+    {
+      "name": "ui_tailnet_disconnect_and_uncheck_to_delete_first",
+      "value": "Disconnect and uncheck the tailnet you want to delete first"
+    },
+    {
+      "name": "ui_selected_tailnet_needs_reauthorization",
+      "value": "The selected account needs to be reauthorized"
+    },
+    {
+      "name": "ui_wait_for_current_operation",
+      "value": "Wait for the current operation to finish"
+    },
+    {
+      "name": "ui_disconnect_wireguard_before_dns_settings",
+      "value": "Disconnect WireGuard before changing DNS settings"
+    },
+    {
+      "name": "ui_import_session_expired",
+      "value": "The import session expired. Choose the configuration file again."
+    },
+    {
+      "name": "ui_tailnet_please_reauthorize",
+      "value": "Please reauthorize"
+    },
+    {
+      "name": "ui_tailnet_connection_unavailable",
+      "value": "Tailnet connection unavailable"
+    },
+    {
+      "name": "ui_tailnet_could_not_read_status",
+      "value": "Could not read the tailnet status"
+    },
+    {
+      "name": "ui_tailnet_could_not_disconnect",
+      "value": "Could not disconnect the tailnet. Please try again."
+    },
+    {
+      "name": "ui_tailnet_start_failed",
+      "value": "Could not start the tailnet"
+    },
+    {
+      "name": "ui_tailnet_connection_failed",
+      "value": "Tailnet connection failed"
+    },
+    {
+      "name": "ui_tailnet_connection_timed_out",
+      "value": "Tailnet connection timed out"
+    },
+    {
+      "name": "ui_tailnet_could_not_clean_up",
+      "value": "Could not clean up the tailnet. Please try again."
+    },
+    {
+      "name": "ui_tailnet_all_selected_failed",
+      "value": "None of the selected tailnets connected. Check the error for each account."
+    },
+    {
+      "name": "ui_system_route_update_failed_restored",
+      "value": "Could not update system routes. The original configuration was restored."
+    },
+    {
+      "name": "ui_tailnet_reauthorization_required_reason_unknown",
+      "value": "Reauthorize. The specific failure reason is unknown."
+    },
+    {
+      "name": "ui_target_account_not_connected",
+      "value": "The target account is not connected"
+    },
+    {
+      "name": "ui_core_session_already_running",
+      "value": "The core session is already running. Disconnect and try again."
+    },
+    {
+      "name": "ui_too_many_tunnels",
+      "value": "Too many tunnels for the core"
+    },
+    {
+      "name": "ui_invalid_tunnel_configuration_format",
+      "value": "Invalid tunnel configuration format"
+    },
+    {
+      "name": "ui_invalid_tunnel_id",
+      "value": "Invalid tunnel ID"
+    },
+    {
+      "name": "ui_duplicate_tunnel_id",
+      "value": "Duplicate tunnel ID"
+    },
+    {
+      "name": "ui_invalid_tunnel_address",
+      "value": "Invalid tunnel address"
+    },
+    {
+      "name": "ui_invalid_tunnel_json",
+      "value": "Tunnel configuration JSON is malformed"
+    },
+    {
+      "name": "ui_tunnel_configuration_rejected",
+      "value": "Tunnel configuration fields failed core validation"
+    },
+    {
+      "name": "ui_tunnel_configuration_too_large",
+      "value": "Tunnel configuration exceeds the core input limit"
+    },
+    {
+      "name": "ui_tunnel_configuration_missing",
+      "value": "Tunnel configuration is missing"
+    },
+    {
+      "name": "ui_endpoint_resolve_failed",
+      "value": "Could not resolve the endpoint domain. Check the domain and your network DNS."
+    },
+    {
+      "name": "ui_tunnel_configuration_or_session_failed",
+      "value": "Tunnel configuration failed core validation, or the session failed to start"
+    },
+    {
+      "name": "ui_core_session_start_rejected",
+      "value": "The core rejected the session start"
+    },
+    {
+      "name": "ui_core_rejected_reason_s",
+      "value": "Core rejected with reason %s"
+    },
+    {
+      "name": "ui_dns_server_required_for_domain_rules",
+      "value": "Add a DNS server to this tunnel before configuring domain rules"
+    },
+    {
+      "name": "ui_dns_rules_exceed_32",
+      "value": "A tunnel can have at most 32 domain rules"
+    },
+    {
+      "name": "ui_invalid_dns_suffix_length",
+      "value": "Invalid domain suffix length"
+    },
+    {
+      "name": "ui_dns_suffix_unsupported_characters",
+      "value": "Domain suffix contains unsupported characters"
+    },
+    {
+      "name": "ui_dns_suffix_requires_two_labels",
+      "value": "Domain suffix needs at least two labels"
+    },
+    {
+      "name": "ui_invalid_dns_label_length",
+      "value": "Invalid domain label length"
+    },
+    {
+      "name": "ui_dns_label_unsupported_characters",
+      "value": "Domain label contains unsupported characters"
+    },
+    {
+      "name": "ui_dns_label_hyphen_edge",
+      "value": "Domain labels cannot start or end with a hyphen"
+    },
+    {
+      "name": "ui_too_many_dns_rules",
+      "value": "Too many domain rules for one tunnel"
+    },
+    {
+      "name": "ui_invalid_dns_query_length",
+      "value": "Invalid query name length"
+    },
+    {
+      "name": "ui_invalid_dns_query_label_length",
+      "value": "Invalid query name label length"
+    },
+    {
+      "name": "ui_dns_tunnel_id_duplicate_or_empty",
+      "value": "DNS tunnel ID is duplicate or empty"
+    },
+    {
+      "name": "ui_default_dns_tunnel_not_selected",
+      "value": "The default DNS tunnel is not selected"
+    },
+    {
+      "name": "ui_configuration_record_unparsable",
+      "value": "Could not parse the stored configuration. The original data was preserved; check it and try again."
+    },
+    {
+      "name": "ui_selection_contains_missing_tunnel",
+      "value": "The selection includes a tunnel that no longer exists"
+    },
+    {
+      "name": "ui_default_dns_tunnel_missing",
+      "value": "The default DNS tunnel does not exist"
+    },
+    {
+      "name": "ui_default_dns_tunnel_must_be_selected",
+      "value": "The default DNS tunnel must be one of the selected tunnels"
+    },
+    {
+      "name": "ui_tunnel_write_validation_failed",
+      "value": "Tunnel write validation failed. Please try again."
+    },
+    {
+      "name": "ui_configuration_changed_in_other_window",
+      "value": "The configuration was changed in another window. Reopen the editor."
+    },
+    {
+      "name": "ui_tunnel_update_validation_failed",
+      "value": "Tunnel update validation failed. Please try again."
+    },
+    {
+      "name": "ui_multiple_tunnels_use_multi_editor",
+      "value": "Multiple tunnels exist. Use the multi-tunnel editor."
+    },
+    {
+      "name": "ui_migration_validation_failed",
+      "value": "Migration write validation failed. The legacy configuration is preserved."
+    },
+    {
+      "name": "ui_tailnet_database_too_new",
+      "value": "The Tailnet database is newer than this app version. The original data was preserved."
+    },
+    {
+      "name": "ui_tailnet_account_data_loading",
+      "value": "Account data is still loading. Please try again."
+    },
+    {
+      "name": "ui_could_not_apply_authorization_state_s",
+      "value": "Could not apply the new authorization state: %s"
+    },
+    {
+      "name": "ui_connection_core_session_running_s",
+      "value": "Could not connect to %s. The core session is still running; disconnect and try again."
+    },
+    {
+      "name": "ui_connection_tunnel_config_failed_s",
+      "value": "Could not connect to %s. The tunnel configuration failed core validation or the session failed to start. Check the tunnel configuration and try again."
+    },
+    {
+      "name": "ui_connection_tunnel_validation_failed_s",
+      "value": "Could not connect to %s. The tunnel configuration failed validation. Check the error shown for each line."
+    },
+    {
+      "name": "ui_tailnet_connect_timed_out",
+      "value": "The Tailscale connection timed out. Check your network and server status."
+    },
+    {
+      "name": "ui_all_selected_node_keys_expired",
+      "value": "The node keys for all selected accounts have expired"
+    }
+  ]
+}

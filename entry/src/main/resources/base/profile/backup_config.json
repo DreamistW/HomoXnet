@@ -1,0 +1,12 @@
+{
+  "allowToBackupRestore": true,
+  "excludes": [
+    "data/storage/el1/database/*/rdb/iap-entitlements/",
+    "data/storage/el2/database/*/rdb/iap-entitlements/",
+    "data/storage/el5/database/*/rdb/iap-entitlements/",
+    "data/storage/el1/database/rdb/iap-entitlements/",
+    "data/storage/el2/database/rdb/iap-entitlements/",
+    "data/storage/el5/database/rdb/iap-entitlements/",
+    "data/storage/el2/base/files/taildrop-commands/"
+  ]
+}

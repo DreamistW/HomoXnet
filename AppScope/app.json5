@@ -1,0 +1,10 @@
+{
+  "app": {
+    "bundleName": "com.dreamist.homoxnet_oh",
+    "vendor": "dreamist",
+    "versionCode": 1000100,
+    "versionName": "1.1.0",
+    "icon": "$media:layered_image",
+    "label": "$string:app_name"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "modelVersion": "26.0.0",
+  "description": "HomoXnet OpenHarmony VPN client",
+  "license": "Apache-2.0",
+  "dependencies": {
+  },
+  "devDependencies": {}
+}

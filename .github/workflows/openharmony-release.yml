@@ -1,0 +1,172 @@
+name: OpenHarmony unsigned release
+
+on:
+  push:
+    branches: [openharmony]
+    tags: ['oh-v*']
+  schedule:
+    - cron: '23 */6 * * *'
+  workflow_dispatch:
+    inputs:
+      mode:
+        type: choice
+        description: Check for a new stable core or build the pinned version
+        options: [check-core, build]
+        default: check-core
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: oh-${{ (github.event_name == 'schedule' || inputs.mode == 'check-core') && 'core-preview' || github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 5
+    outputs:
+      channel: ${{ steps.plan.outputs.channel }}
+      tag: ${{ steps.plan.outputs.tag }}
+      core: ${{ steps.plan.outputs.core }}
+      previous: ${{ steps.plan.outputs.previous }}
+      digest: ${{ steps.plan.outputs.digest }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - id: plan
+        env:
+          MODE: ${{ inputs.mode }}
+          GH_TOKEN: ${{ github.token }}
+        run: python3 .github/scripts/plan-release.py
+
+  build:
+    needs: plan
+    if: needs.plan.outputs.channel != 'skip'
+    runs-on: ubuntu-22.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install and verify the VPN core
+        env:
+          CORE: ${{ needs.plan.outputs.core }}
+          DIGEST: ${{ needs.plan.outputs.digest }}
+          CHANNEL: ${{ needs.plan.outputs.channel }}
+        run: |
+          set -euo pipefail
+          if [[ "$CHANNEL" == preview ]]; then
+            archive="$RUNNER_TEMP/ohos-vpn-cores-arm64-v8a.tar.gz"
+            curl -fsSL --retry 3 --max-filesize 201326592 -o "$archive" \
+              "https://github.com/DreamistW/ohos-vpn-cores/releases/download/$CORE/ohos-vpn-cores-arm64-v8a.tar.gz"
+            python3 .github/scripts/update-core.py "$CORE" --archive "$archive" --sha256 "$DIGEST"
+            python3 scripts/install-core.py --archive "$archive"
+          else
+            python3 scripts/install-core.py
+          fi
+
+      - uses: actions/setup-java@b843ebf9b913146b38da2eaa7aeddf76074ae1ad # v6.1.0
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ runner.temp }}/openharmony-ci
+          key: oh-api23-linux-${{ hashFiles('.github/scripts/install-openharmony.sh') }}
+
+      - name: Set up the public Linux toolchain
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends libgl1 libx11-6 libncurses5
+          bash .github/scripts/install-openharmony.sh "$RUNNER_TEMP/openharmony-ci"
+
+      - name: Build the unsigned ARM64 release
+        run: |
+          set -euo pipefail
+          # Match the public Linux CLT in this disposable checkout only.
+          sed -i 's/"modelVersion": "26.0.0"/"modelVersion": "5.1.0"/' hvigor/hvigor-config.json5 oh-package.json5
+          # The committed build profile contains no signing configuration.
+          test -f build-profile.json5
+          npm config set registry https://repo.huaweicloud.com/repository/npm/
+          npm config set @ohos:registry https://repo.harmonyos.com/npm/
+          ohpm config set registry https://ohpm.openharmony.cn/ohpm/
+          ohpm install --all
+          export DEVECO_SDK_HOME="$OHOS_BASE_SDK_HOME"
+          hvigorw assembleHap --mode module -p product=default -p module=entry@default -p buildMode=release --no-daemon
+
+      - name: Validate HAP and prepare checksums
+        env:
+          TAG: ${{ needs.plan.outputs.tag }}
+          CHANNEL: ${{ needs.plan.outputs.channel }}
+        run: |
+          python3 .github/scripts/package-release.py --output "$RUNNER_TEMP/release" --tag "$TAG"
+          if [[ "$CHANNEL" == preview ]]; then
+            cp vpn-cores.lock.json "$RUNNER_TEMP/release/"
+          fi
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: unsigned-hap
+          path: ${{ runner.temp }}/release/*
+          if-no-files-found: error
+          retention-days: 14
+
+  publish:
+    needs: [plan, build]
+    if: needs.plan.outputs.channel == 'stable' || needs.plan.outputs.channel == 'preview'
+    runs-on: ubuntu-22.04
+    timeout-minutes: 10
+    permissions:
+      actions: read
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: unsigned-hap
+          path: release
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          CHANNEL: ${{ needs.plan.outputs.channel }}
+          TAG: ${{ needs.plan.outputs.tag }}
+          CORE: ${{ needs.plan.outputs.core }}
+          PREVIOUS: ${{ needs.plan.outputs.previous }}
+          DIGEST: ${{ needs.plan.outputs.digest }}
+        run: |
+          set -euo pipefail
+          (cd release && sha256sum --check --strict ./*.hap.sha256)
+          version="${TAG#oh-v}"
+          if [[ "$CHANNEL" == stable ]]; then
+            gh release create "$TAG" release/*.hap release/*.hap.sha256 --verify-tag --latest=true \
+              --title "OpenHarmony $version" --notes-file ".github/release-notes/$version.md"
+          else
+            notes="$RUNNER_TEMP/preview.md"
+            cat > "$notes" <<EOF
+          核心预发布版｜Core preview
+
+          VPN 核心从 $PREVIOUS 升级至 [$CORE](https://github.com/DreamistW/ohos-vpn-cores/releases/tag/$CORE)。
+          未签名 HAP，安装前请自行签名。此构建未经真机验证，正式版锁定的核心保持不变。
+
+          VPN core updated from $PREVIOUS to $CORE. Sign the unsigned HAP before installing.
+          This preview has not been tested on a device. The stable core pin is unchanged.
+
+          [核心变更 / Core changes](https://github.com/DreamistW/ohos-vpn-cores/compare/$PREVIOUS...$CORE)
+
+          Source: $GITHUB_SHA (before applying the attached candidate lock and regenerating metadata)
+
+          Core archive SHA-256: $DIGEST
+          EOF
+            gh release create "$TAG" release/*.hap release/*.hap.sha256 release/vpn-cores.lock.json \
+              --target "$GITHUB_SHA" --prerelease --latest=false \
+              --title "OpenHarmony ${version%%-core.*} · Core $CORE" --notes-file "$notes"
+          fi

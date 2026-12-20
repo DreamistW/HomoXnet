@@ -1,0 +1,31 @@
+HomoXnet
+
+HomoXnet is an independent, unofficial OpenHarmony client. It is not an
+official Tailscale or WireGuard product, and neither project endorses it.
+
+Third-party components and notices
+----------------------------------
+
+The VPN core is distributed from the public `DreamistW/ohos-vpn-cores` project
+and pinned by `vpn-cores.lock.json` to release `v0.1.2`. Its bundled
+`THIRD_PARTY_NOTICES.md`, license files, and author records are installed by
+`scripts/install-core.py` under
+`entry/src/main/resources/rawfile/licenses/`. Consult those files for the
+complete locked core dependency inventory and its applicable license texts.
+
+The core includes Tailscale and WireGuard components. Their projects and marks
+remain attributable to their respective owners:
+
+* Tailscale: https://github.com/tailscale/tailscale
+* libtailscale: https://github.com/tailscale/libtailscale
+* WireGuard: https://git.zx2c4.com/wireguard-go/
+* Tailscale's WireGuard fork: https://github.com/tailscale/wireguard-go
+* Go: https://go.dev/LICENSE
+
+The product also includes the OpenHarmony SDK 6.1 / API 23 libc++ and libc++abi
+runtime notice at `entry/src/main/resources/rawfile/llvm-notices.txt`. The
+LLVM Project is licensed under Apache License 2.0 with LLVM Exceptions; see
+that file for the included notice text and the LLVM Project license terms.
+
+This NOTICE is informational. It does not grant rights in third-party
+components or modify their licenses.

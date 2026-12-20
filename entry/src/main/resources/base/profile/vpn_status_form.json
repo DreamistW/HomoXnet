@@ -1,0 +1,17 @@
+{
+  "forms": [
+    {
+      "name": "VpnStatusCard",
+      "displayName": "HomoXnet",
+      "description": "$string:vpn_card_description",
+      "src": "./ets/vpncard/VpnStatusCard.ets",
+      "uiSyntax": "arkts",
+      "isDynamic": false,
+      "isDefault": true,
+      "updateEnabled": true,
+      "updateDuration": 1,
+      "defaultDimension": "2*2",
+      "supportDimensions": ["2*2"]
+    }
+  ]
+}

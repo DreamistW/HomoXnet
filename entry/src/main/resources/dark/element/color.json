@@ -1,0 +1,72 @@
+{
+  "color": [
+    {
+      "name": "start_window_background",
+      "value": "#000000"
+    },
+    {
+      "name": "brand_primary",
+      "value": "#2777DA"
+    },
+    {
+      "name": "brand_soft",
+      "value": "#172C47"
+    },
+    {
+      "name": "page_background",
+      "value": "#0F141A"
+    },
+    {
+      "name": "surface_card",
+      "value": "#192029"
+    },
+    {
+      "name": "surface_subtle",
+      "value": "#222B36"
+    },
+    {
+      "name": "text_primary",
+      "value": "#F3F6FA"
+    },
+    {
+      "name": "text_secondary",
+      "value": "#B3BDCA"
+    },
+    {
+      "name": "text_tertiary",
+      "value": "#818D9D"
+    },
+    {
+      "name": "border_subtle",
+      "value": "#2B3542"
+    },
+    {
+      "name": "status_success",
+      "value": "#55C596"
+    },
+    {
+      "name": "status_warning",
+      "value": "#F0C451"
+    },
+    {
+      "name": "status_danger",
+      "value": "#FF6B6B"
+    },
+    {
+      "name": "status_danger_button",
+      "value": "#BA2929"
+    },
+    {
+      "name": "message_background",
+      "value": "#172C47"
+    },
+    {
+      "name": "message_border",
+      "value": "#28588E"
+    },
+    {
+      "name": "dialog_glass",
+      "value": "#D9222B38"
+    }
+  ]
+}

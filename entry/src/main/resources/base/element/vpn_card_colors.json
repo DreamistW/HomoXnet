@@ -1,0 +1,7 @@
+{
+  "color": [
+    { "name": "vpn_card_start", "value": "#F9FDFF" },
+    { "name": "vpn_card_end", "value": "#D6F1FF" },
+    { "name": "vpn_card_text", "value": "#102845" }
+  ]
+}

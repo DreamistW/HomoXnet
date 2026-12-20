@@ -1,0 +1,6 @@
+{
+  "name": "libentry.so",
+  "version": "1.0.0",
+  "description": "Node-API bridge for the HomoXnet VPN client",
+  "main": "index.d.ts"
+}
