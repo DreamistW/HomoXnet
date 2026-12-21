@@ -1633,6 +1633,134 @@
     {
       "name": "ui_all_selected_node_keys_expired",
       "value": "所有选中账号的节点密钥均已到期"
+    },
+    {
+      "name": "vpn_card_description",
+      "value": "连接状态和开关"
+    },
+    {
+      "name": "vpn_card_connected",
+      "value": "已连接"
+    },
+    {
+      "name": "vpn_card_connecting",
+      "value": "连接中…"
+    },
+    {
+      "name": "vpn_card_disconnecting",
+      "value": "断开中…"
+    },
+    {
+      "name": "vpn_card_disconnected",
+      "value": "未连接"
+    },
+    {
+      "name": "vpn_card_failed",
+      "value": "连接失败"
+    },
+    {
+      "name": "vpn_card_retry",
+      "value": "重试"
+    },
+    {
+      "name": "vpn_card_connect_recent",
+      "value": "启动最近连接"
+    },
+    {
+      "name": "vpn_card_add_channel_first",
+      "value": "请先添加通道再连接"
+    },
+    {
+      "name": "vpn_card_select_channel_first",
+      "value": "请先选择通道再连接"
+    },
+    {
+      "name": "vpn_card_disconnect",
+      "value": "断开"
+    },
+    {
+      "name": "vpn_card_disconnect_menu",
+      "value": "断开连接"
+    },
+    {
+      "name": "vpn_card_tunnel_count",
+      "value": "%d 条隧道"
+    },
+    {
+      "name": "ui_copy_failed",
+      "value": "复制失败"
+    },
+    {
+      "name": "ui_disconnect_existing_connection_first",
+      "value": "请先断开现有连接"
+    },
+    {
+      "name": "ui_app_scope",
+      "value": "生效范围"
+    },
+    {
+      "name": "ui_app_scope_container_notice",
+      "value": "出境易/卓易通等容器应用会默认生效，暂时无法禁用它们。"
+    },
+    {
+      "name": "ui_app_scope_global",
+      "value": "全局"
+    },
+    {
+      "name": "ui_app_scope_only_selected",
+      "value": "仅选定应用"
+    },
+    {
+      "name": "ui_app_scope_exclude_selected",
+      "value": "排除选定应用"
+    },
+    {
+      "name": "ui_app_scope_select_apps",
+      "value": "选择应用"
+    },
+    {
+      "name": "ui_app_scope_selected_count",
+      "value": "已选 %s 个应用"
+    },
+    {
+      "name": "ui_app_scope_save_failed",
+      "value": "应用范围设置保存失败，请重试"
+    },
+    {
+      "name": "ui_app_scope_load_failed",
+      "value": "读取应用范围失败，请重试"
+    },
+    {
+      "name": "ui_app_scope_apply_failed",
+      "value": "应用范围设置生效失败，请重试"
+    },
+    {
+      "name": "ui_app_scope_common_apps",
+      "value": "常用应用"
+    },
+    {
+      "name": "ui_app_scope_custom_apps",
+      "value": "自定义应用"
+    },
+    {
+      "name": "ui_app_scope_bundle_placeholder",
+      "value": "输入包名"
+    },
+    {
+      "name": "ui_app_scope_invalid_bundle",
+      "value": "请输入有效的包名"
+    },
+    {
+      "name": "ui_app_scope_duplicate_bundle",
+      "value": "该应用已添加"
+    },
+    {
+      "name": "ui_app_scope_selected_limit",
+      "value": "最多选择 %s 个应用"
+    },
+    {
+      "name": "ui_app_scope_custom_limit",
+      "value": "最多添加 %s 个自定义应用"
     }
   ]
 }

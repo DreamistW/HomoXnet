@@ -1621,6 +1621,146 @@
     {
       "name": "ui_all_selected_node_keys_expired",
       "value": "The node keys for all selected accounts have expired"
+    },
+    {
+      "name": "vpn_card_description",
+      "value": "Connection status and toggle"
+    },
+    {
+      "name": "vpn_card_connected",
+      "value": "Connected"
+    },
+    {
+      "name": "vpn_card_connecting",
+      "value": "Connecting…"
+    },
+    {
+      "name": "vpn_card_disconnecting",
+      "value": "Disconnecting…"
+    },
+    {
+      "name": "vpn_card_disconnected",
+      "value": "Disconnected"
+    },
+    {
+      "name": "vpn_card_failed",
+      "value": "Connection failed"
+    },
+    {
+      "name": "vpn_card_retry",
+      "value": "Retry"
+    },
+    {
+      "name": "vpn_card_connect_recent",
+      "value": "Connect recent"
+    },
+    {
+      "name": "vpn_card_add_channel_first",
+      "value": "Add a channel before connecting"
+    },
+    {
+      "name": "vpn_card_select_channel_first",
+      "value": "Select a channel before connecting"
+    },
+    {
+      "name": "vpn_card_disconnect",
+      "value": "Disconnect"
+    },
+    {
+      "name": "vpn_card_disconnect_menu",
+      "value": "Disconnect"
+    },
+    {
+      "name": "vpn_card_tunnel_count",
+      "value": "%d tunnels"
+    },
+    {
+      "name": "ui_copy_failed",
+      "value": "Copy failed"
+    },
+    {
+      "name": "ui_disconnect_existing_connection_first",
+      "value": "Disconnect the existing connection first"
+    },
+    {
+      "name": "ui_app_scope",
+      "value": "App scope"
+    },
+    {
+      "name": "ui_app_scope_container_notice",
+      "value": "Container apps such as EasyAbroad and DroiTong are included by default and can’t currently be excluded."
+    },
+    {
+      "name": "ui_app_scope_global",
+      "value": "All apps"
+    },
+    {
+      "name": "ui_app_scope_only_selected",
+      "value": "Only selected apps"
+    },
+    {
+      "name": "ui_app_scope_exclude_selected",
+      "value": "Exclude selected apps"
+    },
+    {
+      "name": "ui_app_scope_select_apps",
+      "value": "Select apps"
+    },
+    {
+      "name": "ui_app_scope_selected_count",
+      "value": "%s apps selected"
+    },
+    {
+      "name": "ui_app_scope_save_failed",
+      "value": "Could not save app scope. Please try again."
+    },
+    {
+      "name": "ui_app_scope_load_failed",
+      "value": "Could not read app scope. Please try again."
+    },
+    {
+      "name": "ui_app_scope_apply_failed",
+      "value": "Could not apply app scope. Please try again."
+    },
+    {
+      "name": "ui_app_scope_common_apps",
+      "value": "Common apps"
+    },
+    {
+      "name": "ui_app_scope_custom_apps",
+      "value": "Custom apps"
+    },
+    {
+      "name": "ui_app_scope_bundle_placeholder",
+      "value": "Enter a bundle name"
+    },
+    {
+      "name": "ui_app_scope_invalid_bundle",
+      "value": "Enter a valid bundle name"
+    },
+    {
+      "name": "ui_app_scope_duplicate_bundle",
+      "value": "This app is already added"
+    },
+    {
+      "name": "ui_app_scope_selected_limit",
+      "value": "Select at most %s apps"
+    },
+    {
+      "name": "ui_app_scope_custom_limit",
+      "value": "Add at most %s custom apps"
+    },
+    {
+      "name": "module_desc",
+      "value": "HomoXnet"
+    },
+    {
+      "name": "EntryAbility_desc",
+      "value": "HomoXnet"
+    },
+    {
+      "name": "EntryAbility_label",
+      "value": "HomoXnet"
     }
   ]
 }
