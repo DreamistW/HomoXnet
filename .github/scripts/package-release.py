@@ -196,11 +196,13 @@ def validate_hap(path, lock, target, abi, app_version, expected_core):
             if expected_core and lock['version'] != 'v' + expected_core:
                 fail('release tag core version does not match vpn-cores.lock.json')
 
-            expected_libs = {f'libs/{abi}/libentry.so', f'libs/{abi}/libvpncore.so'}
+            required_libs = {f'libs/{abi}/libentry.so', f'libs/{abi}/libvpncore.so'}
             packaged_libs = {name for name in names if name.startswith('libs/')}
-            if packaged_libs != expected_libs:
+            if not required_libs <= packaged_libs or any(not name.startswith(f'libs/{abi}/') for name in packaged_libs):
                 fail(f'HAP native libraries do not match ABI {abi}: {sorted(packaged_libs)}')
-            verify_elf(archive.read(f'libs/{abi}/libentry.so'), abi, f'libs/{abi}/libentry.so')
+            for name in sorted(packaged_libs):
+                if name.endswith('.so'):
+                    verify_elf(archive.read(name), abi, name)
             verify_packaged_core(archive.read(f'libs/{abi}/libvpncore.so'), target, abi)
 
             licensed = [name for name in target['files']
