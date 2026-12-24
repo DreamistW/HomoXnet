@@ -11,6 +11,8 @@ import sys
 import tarfile
 import tempfile
 
+from core_contract import TARGETS, VERSION_PATTERN
+
 
 ROOT = Path(__file__).resolve().parents[2]
 LOCK_PATH = ROOT / 'vpn-cores.lock.json'
@@ -18,7 +20,6 @@ CATALOG_PATH = ROOT / 'entry/src/main/ets/models/SecurityPatchCatalog.ets'
 LICENSES_PATH = ROOT / 'entry/src/main/ets/components/OpenSourceLicensesDialog.ets'
 MAX_ARCHIVE_SIZE = 192 << 20
 MAX_MEMBER_SIZE = 64 << 20
-STABLE_VERSION = re.compile(r'^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$')
 HASH = re.compile(r'^[a-f0-9]{64}$')
 REQUIRED = {'AUTHORS', 'LICENSE', 'THIRD_PARTY_NOTICES.md', 'SHA256SUMS.json',
             'core-build-id.txt', 'core-manifest.json', 'core-profile.json',
@@ -95,12 +96,13 @@ def validate_checksums(files):
     return {name: sha256(files[name]) for name in sorted(files)}
 
 
-def validate_metadata(files, version):
+def validate_metadata(files, version, abi):
+    spec = TARGETS[abi]
     manifest = json_member(files, 'core-manifest.json')
     profile = json_member(files, 'core-profile.json')
     catalog = json_member(files, 'security-patch-catalog.json')
     if (manifest.get('schema') != 1 or manifest.get('version') != version or
-            manifest.get('abiVersion') != 1 or manifest.get('target') != 'openharmony/arm64' or
+            manifest.get('abiVersion') != 1 or manifest.get('target') != spec['target'] or
             not isinstance(manifest.get('buildId'), str) or not re.fullmatch(r'[a-f0-9]{64}', manifest['buildId']) or
             not isinstance(manifest.get('sourceCommit'), str) or not re.fullmatch(r'[a-f0-9]{40}', manifest['sourceCommit']) or
             not isinstance(manifest.get('goVersion'), str) or not re.fullmatch(r'go[0-9]+\.[0-9]+(?:\.[0-9]+)?', manifest['goVersion']) or
@@ -222,22 +224,52 @@ def atomic_write(path, contents):
             os.unlink(temp_name)
 
 
-def update(version, archive_path, expected_hash):
-    if not STABLE_VERSION.fullmatch(version):
-        fail('version must be a stable vMAJOR.MINOR.PATCH semver')
-    blob, files = read_archive(archive_path, expected_hash)
-    sums = validate_checksums(files)
-    manifest, profile, catalog = validate_metadata(files, version)
+def update(version, inputs):
+    if not VERSION_PATTERN.fullmatch(version):
+        fail('version must be vMAJOR.MINOR.PATCH with an optional -pre.N or -rc.N suffix')
+    if set(inputs) != set(TARGETS):
+        fail('exactly one archive is required for each target: ' + ', '.join(TARGETS))
+    blobs, files_by_abi, sums_by_abi, metadata = {}, {}, {}, {}
+    for abi in TARGETS:
+        archive_path, expected_hash = inputs[abi]
+        blob, files = read_archive(archive_path, expected_hash)
+        blobs[abi] = blob
+        files_by_abi[abi] = files
+        sums_by_abi[abi] = validate_checksums(files)
+        metadata[abi] = validate_metadata(files, version, abi)
+    primary = 'arm64-v8a'
+    manifest, profile, catalog = metadata[primary]
+    ignored = {'libvpncore.so', 'core-manifest.json', 'SHA256SUMS.json'}
+    shared = {name: data for name, data in files_by_abi[primary].items() if name not in ignored}
+    for abi in TARGETS:
+        other_manifest, other_profile, other_catalog = metadata[abi]
+        for key in ('version', 'sourceCommit', 'buildId', 'abiVersion', 'goVersion',
+                    'toolchainRelease', 'toolchainSha256'):
+            if other_manifest.get(key) != manifest.get(key):
+                fail('target archives disagree on manifest identity: ' + key)
+        other_shared = {name: data for name, data in files_by_abi[abi].items() if name not in ignored}
+        if other_shared != shared:
+            fail('target archives disagree on shared members')
+        if other_profile != profile or other_catalog != catalog:
+            fail('target archives disagree on core metadata')
+    targets = {}
+    for abi, spec in TARGETS.items():
+        embedded = files_by_abi[abi]['core-manifest.json'].decode('utf-8')
+        targets[abi] = {
+            'asset': spec['asset'],
+            'archiveSha256': sha256(blobs[abi]),
+            'core-manifest.json': embedded,
+            'files': sums_by_abi[abi],
+            'manifest': metadata[abi][0],
+        }
     lock = {
-        'archiveSha256': sha256(blob),
-        'asset': 'ohos-vpn-cores-arm64-v8a.tar.gz',
-        'core-manifest.json': files['core-manifest.json'].decode('utf-8'),
-        'core-profile.json': files['core-profile.json'].decode('utf-8'),
-        'files': sums,
-        'manifest': manifest,
+        'schema': 2,
         'repository': 'DreamistW/ohos-vpn-cores',
-        'security-patch-catalog.json': files['security-patch-catalog.json'].decode('utf-8'),
-        'upstream.lock': files['upstream.lock'].decode('utf-8'),
+        'version': version,
+        'core-profile.json': files_by_abi[primary]['core-profile.json'].decode('utf-8'),
+        'upstream.lock': files_by_abi[primary]['upstream.lock'].decode('utf-8'),
+        'security-patch-catalog.json': files_by_abi[primary]['security-patch-catalog.json'].decode('utf-8'),
+        'targets': targets,
     }
     license_source = LICENSES_PATH.read_text(encoding='utf-8')
     license_block = render_licenses(profile, manifest)
@@ -248,18 +280,25 @@ def update(version, archive_path, expected_hash):
     atomic_write(LOCK_PATH, (json.dumps(lock, ensure_ascii=False, indent=2) + '\n').encode('utf-8'))
     atomic_write(CATALOG_PATH, render_catalog(catalog))
     atomic_write(LICENSES_PATH, license_updated.encode('utf-8'))
-    return {'status': 'updated', 'version': version, 'buildId': manifest['buildId'],
-            'archiveSha256': lock['archiveSha256'], 'files': len(sums),
+    return {'status': 'updated', 'version': version,
+            'targets': {abi: {'buildId': targets[abi]['manifest']['buildId'],
+                              'archiveSha256': targets[abi]['archiveSha256']} for abi in targets},
+            'files': {abi: len(sums_by_abi[abi]) for abi in TARGETS},
             'securityPatchGroups': len(catalog['groups'])}
 
 
 def main():
-    parser = argparse.ArgumentParser(description='Update locked VPN core metadata from a verified release archive')
+    parser = argparse.ArgumentParser(description='Update locked VPN core metadata from verified release archives')
     parser.add_argument('version')
-    parser.add_argument('--archive', required=True)
-    parser.add_argument('--sha256', required=True)
+    parser.add_argument('--archive', action='append', nargs=3, metavar=('ABI', 'FILE', 'SHA256'),
+                        required=True, help='repeat for arm64-v8a and x86_64')
     args = parser.parse_args()
-    print(json.dumps(update(args.version, args.archive, args.sha256), sort_keys=True))
+    inputs = {}
+    for abi, path, expected_hash in args.archive:
+        if abi not in TARGETS or abi in inputs:
+            fail('unexpected or duplicate target ABI: ' + abi)
+        inputs[abi] = (path, expected_hash)
+    print(json.dumps(update(args.version, inputs), sort_keys=True))
 
 
 if __name__ == '__main__':

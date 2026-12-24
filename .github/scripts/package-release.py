@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate one locked, release-mode unsigned HAP and create its two release assets."""
+"""Validate one locked, release-mode unsigned HAP ABI and create its two release assets."""
 
 import argparse
 import hashlib
@@ -15,12 +15,14 @@ import sys
 import tempfile
 import zipfile
 
+from core_contract import TARGETS, VERSION_PATTERN
+
 
 PROJECT = Path(__file__).resolve().parents[2]
 HAP_ROOT = PROJECT / 'entry' / 'build'
 BUNDLE = 'com.dreamist.homoxnet_oh'
-TAG_PATTERN = re.compile(r'^oh-v(?P<app>\d+\.\d+\.\d+)(?:-core\.(?P<core>\d+\.\d+\.\d+))?$')
-VERSION_PATTERN = re.compile(r'"versionName"\s*:\s*"([0-9]+\.[0-9]+\.[0-9]+)"')
+TAG_PATTERN = re.compile(r'^oh-v(?P<app>\d+\.\d+\.\d+)(?:-core\.(?P<core>\d+\.\d+\.\d+(?:-(?:pre|rc)\.\d+)?))?$')
+VERSION_PATTERN_APP = re.compile(r'"versionName"\s*:\s*"([0-9]+\.[0-9]+\.[0-9]+)"')
 
 
 def fail(message):
@@ -40,37 +42,45 @@ def read_json(path):
 
 def configured_version():
     source = (PROJECT / 'AppScope' / 'app.json5').read_text(encoding='utf-8')
-    match = VERSION_PATTERN.search(source)
+    match = VERSION_PATTERN_APP.search(source)
     if not match:
         fail('AppScope/app.json5 has no supported versionName')
     return match.group(1)
 
 
-def core_lock():
+def core_lock(abi):
     lock = read_json(PROJECT / 'vpn-cores.lock.json')
-    manifest = lock.get('manifest')
-    files = lock.get('files')
-    if (not isinstance(manifest, dict) or not isinstance(files, dict) or
-            lock.get('repository') != 'DreamistW/ohos-vpn-cores' or
-            manifest.get('schema') != 1 or manifest.get('abiVersion') != 1 or
-            manifest.get('target') != 'openharmony/arm64' or
-            not isinstance(manifest.get('version'), str)):
+    if (lock.get('schema') != 2 or lock.get('repository') != 'DreamistW/ohos-vpn-cores' or
+            not isinstance(lock.get('version'), str) or not VERSION_PATTERN.fullmatch(lock['version'])):
         fail('unsupported vpn-cores.lock.json identity')
-    for name, checksum in files.items():
-        if (not isinstance(name, str) or not isinstance(checksum, str) or
-                not re.fullmatch(r'[0-9a-f]{64}', checksum)):
-            fail('invalid member entry in vpn-cores.lock.json')
-    embedded = lock.get('core-manifest.json')
-    if not isinstance(embedded, str):
-        fail('vpn-cores.lock.json has no embedded core-manifest.json')
-    if digest(embedded.encode('utf-8')) != files.get('core-manifest.json'):
-        fail('embedded core-manifest.json does not match vpn-cores.lock.json checksum')
-    try:
-        if json.loads(embedded) != manifest:
-            fail('vpn-cores.lock.json manifest does not match its core-manifest.json')
-    except ValueError as error:
-        fail(f'invalid embedded core-manifest.json: {error}')
-    return lock
+    targets = lock.get('targets')
+    if not isinstance(targets, dict) or set(targets) != set(TARGETS):
+        fail('incomplete vpn-cores.lock.json target inventory')
+    for name_abi, spec in TARGETS.items():
+        target = targets[name_abi]
+        manifest = target.get('manifest') if isinstance(target, dict) else None
+        files = target.get('files') if isinstance(target, dict) else None
+        if (not isinstance(manifest, dict) or not isinstance(files, dict) or
+                target.get('asset') != spec['asset'] or
+                not re.fullmatch(r'[0-9a-f]{64}', target.get('archiveSha256', '')) or
+                manifest.get('schema') != 1 or manifest.get('abiVersion') != 1 or
+                manifest.get('target') != spec['target'] or manifest.get('version') != lock['version']):
+            fail('unsupported locked target: ' + name_abi)
+        for name, checksum in files.items():
+            if (not isinstance(name, str) or not isinstance(checksum, str) or
+                    not re.fullmatch(r'[0-9a-f]{64}', checksum)):
+                fail('invalid member entry in vpn-cores.lock.json: ' + name_abi)
+        embedded = target.get('core-manifest.json')
+        if not isinstance(embedded, str):
+            fail('vpn-cores.lock.json has no embedded core-manifest.json: ' + name_abi)
+        if digest(embedded.encode('utf-8')) != files.get('core-manifest.json'):
+            fail('embedded core-manifest.json does not match vpn-cores.lock.json checksum')
+        try:
+            if json.loads(embedded) != manifest:
+                fail('vpn-cores.lock.json manifest does not match its core-manifest.json')
+        except ValueError as error:
+            fail(f'invalid embedded core-manifest.json: {error}')
+    return lock, targets[abi]
 
 
 def candidates():
@@ -110,11 +120,12 @@ def safe_archive_names(archive):
     return names
 
 
-def verify_elf(blob):
+def verify_elf(blob, abi, label='Native library'):
+    spec = TARGETS[abi]
     if len(blob) < 20 or blob[:4] != b'\x7fELF' or blob[4] != 2 or blob[5] != 1:
-        fail('libvpncore.so is not a 64-bit little-endian ELF file')
-    if struct.unpack_from('<H', blob, 18)[0] != 183:
-        fail('libvpncore.so is not an AArch64 binary')
+        fail(f'{label} is not a 64-bit little-endian ELF file')
+    if struct.unpack_from('<H', blob, 18)[0] != spec['elf_machine']:
+        fail(f'{label} is not a {spec["elf_label"]} binary')
 
 
 def find_strip_tool():
@@ -136,8 +147,8 @@ def find_strip_tool():
     fail('cannot locate llvm-strip from the OpenHarmony SDK for HAP core verification')
 
 
-def verify_external_core(lock):
-    installed = PROJECT / 'entry' / 'libs' / 'arm64-v8a' / 'libvpncore.so'
+def verify_external_core(target, abi):
+    installed = PROJECT / 'entry' / 'libs' / abi / 'libvpncore.so'
     try:
         info = installed.lstat()
         if not stat.S_ISREG(info.st_mode):
@@ -145,14 +156,14 @@ def verify_external_core(lock):
         contents = installed.read_bytes()
     except OSError as error:
         fail(f'cannot read installed core: {error}')
-    if digest(contents) != lock['files'].get('libvpncore.so'):
-        fail('installed core does not match vpn-cores.lock.json; run scripts/install-core.py')
+    if digest(contents) != target['files'].get('libvpncore.so'):
+        fail(f'installed {abi} core does not match vpn-cores.lock.json; run scripts/install-core.py --abi {abi}')
 
 
-def verify_packaged_core(binary, lock):
-    verify_elf(binary)
-    verify_external_core(lock)
-    installed = PROJECT / 'entry' / 'libs' / 'arm64-v8a' / 'libvpncore.so'
+def verify_packaged_core(binary, target, abi):
+    verify_elf(binary, abi)
+    verify_external_core(target, abi)
+    installed = PROJECT / 'entry' / 'libs' / abi / 'libvpncore.so'
     strip = find_strip_tool()
     with tempfile.TemporaryDirectory(prefix='package-release-') as temporary:
         stripped = Path(temporary) / 'libvpncore.so'
@@ -166,7 +177,7 @@ def verify_packaged_core(binary, lock):
             fail('HAP core binary is not the stripped locked core')
 
 
-def validate_hap(path, lock, app_version, expected_core):
+def validate_hap(path, lock, target, abi, app_version, expected_core):
     try:
         with zipfile.ZipFile(path) as archive:
             if archive.testzip() is not None:
@@ -182,14 +193,17 @@ def validate_hap(path, lock, app_version, expected_core):
                 fail('HAP bundleName does not match HomoXnet')
             if app.get('versionName') != app_version:
                 fail('HAP versionName does not match AppScope/app.json5')
-            if expected_core and lock['manifest']['version'] != 'v' + expected_core:
+            if expected_core and lock['version'] != 'v' + expected_core:
                 fail('release tag core version does not match vpn-cores.lock.json')
 
-            binary_name = 'libs/arm64-v8a/libvpncore.so'
-            binary = archive.read(binary_name)
-            verify_packaged_core(binary, lock)
+            expected_libs = {f'libs/{abi}/libentry.so', f'libs/{abi}/libvpncore.so'}
+            packaged_libs = {name for name in names if name.startswith('libs/')}
+            if packaged_libs != expected_libs:
+                fail(f'HAP native libraries do not match ABI {abi}: {sorted(packaged_libs)}')
+            verify_elf(archive.read(f'libs/{abi}/libentry.so'), abi, f'libs/{abi}/libentry.so')
+            verify_packaged_core(archive.read(f'libs/{abi}/libvpncore.so'), target, abi)
 
-            licensed = [name for name in lock['files']
+            licensed = [name for name in target['files']
                         if name in {'LICENSE', 'AUTHORS', 'THIRD_PARTY_NOTICES.md'} or
                         name.startswith('third_party_licenses/')]
             if not licensed:
@@ -198,7 +212,7 @@ def validate_hap(path, lock, app_version, expected_core):
                 packaged = 'resources/rawfile/licenses/' + member
                 if packaged not in names:
                     fail('HAP omitted locked license file: ' + member)
-                if digest(archive.read(packaged)) != lock['files'][member]:
+                if digest(archive.read(packaged)) != target['files'][member]:
                     fail('HAP license file differs from lock: ' + member)
 
             if has_signature_block(path, archive):
@@ -216,20 +230,21 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--tag', required=True)
+    parser.add_argument('--abi', required=True, choices=tuple(TARGETS))
     args = parser.parse_args()
 
     tag = TAG_PATTERN.fullmatch(args.tag)
     if not tag:
-        fail('tag must be oh-v<major.minor.patch> or oh-v<major.minor.patch>-core.<major.minor.patch>')
+        fail('tag must be oh-v<major.minor.patch> or oh-v<major.minor.patch>-core.<major.minor.patch>[-pre.N|-rc.N]')
     version = configured_version()
     if tag.group('app') != version:
         fail('tag application version does not match AppScope/app.json5')
 
-    lock = core_lock()
+    lock, target = core_lock(args.abi)
     available = candidates()
     if len(available) != 1:
         fail(f'expected exactly one unsigned HAP under entry/build, found {len(available)}')
-    validate_hap(available[0], lock, version, tag.group('core'))
+    validate_hap(available[0], lock, target, args.abi, version, tag.group('core'))
 
     try:
         commit = subprocess.check_output(
@@ -244,7 +259,7 @@ def main():
     output.mkdir(parents=True, exist_ok=True)
     if any(output.iterdir()):
         fail('output directory must be empty so it contains only the two release assets')
-    filename = f'HomoXnet-OpenHarmony-{args.tag.removeprefix("oh-v")}-{commit}-release-unsigned.hap'
+    filename = f'HomoXnet-OpenHarmony-{args.tag.removeprefix("oh-v")}-{commit}-{args.abi}-release-unsigned.hap'
     hap_target = output / filename
     checksum_target = output / (filename + '.sha256')
     contents = available[0].read_bytes()

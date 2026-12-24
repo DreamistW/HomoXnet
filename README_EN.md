@@ -59,9 +59,9 @@ HomoXnet is an open-source VPN client for OpenHarmony phones, tablets, and 2-in-
 
 ## Dependencies and core source
 
-The ArkTS / ArkUI app targets OpenHarmony and ARM64. The Tailscale and WireGuard cores come from the separate public repository [`DreamistW/ohos-vpn-cores`](https://github.com/DreamistW/ohos-vpn-cores). The product's ArkTS VPN Extension calls the shared `libvpncore.so` through native NAPI.
+The ArkTS / ArkUI app builds for OpenHarmony `arm64-v8a` and `x86_64`, publishing one unsigned HAP per ABI. The Tailscale and WireGuard cores come from the separate public repository [`DreamistW/ohos-vpn-cores`](https://github.com/DreamistW/ohos-vpn-cores). The product's ArkTS VPN Extension calls the shared `libvpncore.so` through native NAPI.
 
-The only core installation entry point is `scripts/install-core.py`. It downloads `ohos-vpn-cores-arm64-v8a.tar.gz` from the pinned GitHub Release, checks the archive digest, manifest, member inventory, and each member digest, then installs the ARM64 core library, C header, and third-party licenses into the product tree. Use `--archive <file>` to provide a local archive. It must pass the same locked checks.
+The only core installation entry point is `scripts/install-core.py`. `vpn-cores.lock.json` uses `schema: 2` and pins both the `arm64-v8a` and `x86_64` core archives and manifests. Select the ABI with `--abi arm64-v8a|x86_64`; the script downloads the matching `ohos-vpn-cores-<abi>.tar.gz` from the pinned GitHub Release, checks the archive digest, manifest, member inventory, and each member digest, then installs the core library, C header, and third-party licenses into the product tree. Use `--archive <file>` to provide a local archive. It must pass the same locked checks.
 
 ## Local build
 
@@ -70,10 +70,13 @@ Install Python 3, a JDK, the DevEco command-line tools, OHPM, and the OpenHarmon
 ```bash
 git clone --branch openharmony https://github.com/DreamistW/HomoXnet.git
 cd HomoXnet
-python3 scripts/install-core.py
+python3 scripts/install-core.py --abi arm64-v8a
+python3 scripts/install-core.py --abi x86_64
 ohpm install
 devecocli build --modules entry
 ```
+
+GitHub Releases publish two separate unsigned HAPs per release, identified by `-arm64-v8a-` and `-x86_64-` in their filenames, instead of one HAP carrying both native ABIs. For a local single-ABI build, install only the matching core and adjust `externalNativeOptions.abiFilters` in `entry/build-profile.json5`.
 
 
 ## Notes

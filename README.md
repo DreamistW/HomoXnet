@@ -59,9 +59,9 @@ HomoXnet 是一款面向 OpenHarmony 的开源 VPN 客户端，适用于手机�
 
 ## 依赖与核心来源
 
-ArkTS / ArkUI 应用以 OpenHarmony、ARM64 为构建目标。Tailscale 和 WireGuard 核心由独立公开仓库 [`DreamistW/ohos-vpn-cores`](https://github.com/DreamistW/ohos-vpn-cores) 提供。产品侧的 ArkTS VPN Extension 通过 Native NAPI 使用统一的 `libvpncore.so`。
+ArkTS / ArkUI 应用面向 OpenHarmony 的 `arm64-v8a` 与 `x86_64` 构建，并分别发布对应 ABI 的未签名 HAP。Tailscale 和 WireGuard 核心由独立公开仓库 [`DreamistW/ohos-vpn-cores`](https://github.com/DreamistW/ohos-vpn-cores) 提供。产品侧的 ArkTS VPN Extension 通过 Native NAPI 使用统一的 `libvpncore.so`。
 
-核心安装入口为 `scripts/install-core.py`。它从锁定的 GitHub Release 下载 `ohos-vpn-cores-arm64-v8a.tar.gz`，核对归档摘要、清单、成员清单和逐文件摘要，再安装 ARM64 核心库、C 头文件及第三方许可证到产品目录。可用 `--archive <file>` 指定本地归档。该归档仍须通过同一锁定校验。
+核心安装入口为 `scripts/install-core.py`。`vpn-cores.lock.json` 使用 `schema: 2`，锁定 `arm64-v8a` 和 `x86_64` 两份核心归档与各自的 manifest。安装时通过 `--abi arm64-v8a|x86_64` 选择 ABI，脚本从锁定的 GitHub Release 下载对应 `ohos-vpn-cores-<abi>.tar.gz`，核对归档摘要、清单、成员清单和逐文件摘要，再安装核心库、C 头文件及第三方许可证到产品目录。可用 `--archive <file>` 指定本地归档。该归档仍须通过同一锁定校验。
 
 ## 本地构建
 
@@ -70,10 +70,13 @@ ArkTS / ArkUI 应用以 OpenHarmony、ARM64 为构建目标。Tailscale 和 Wire
 ```bash
 git clone --branch openharmony https://github.com/DreamistW/HomoXnet.git
 cd HomoXnet
-python3 scripts/install-core.py
+python3 scripts/install-core.py --abi arm64-v8a
+python3 scripts/install-core.py --abi x86_64
 ohpm install
 devecocli build --modules entry
 ```
+
+GitHub Release 将两个 ABI 分开构建和发布为两个未签名 HAP（文件名分别包含 `-arm64-v8a-` 与 `-x86_64-`），避免单个 HAP 同时携带两套原生库。本地也可只保留一个 ABI 的核心并把 `entry/build-profile.json5` 的 `externalNativeOptions.abiFilters` 调整为对应 ABI。
 
 
 ## 注意事项

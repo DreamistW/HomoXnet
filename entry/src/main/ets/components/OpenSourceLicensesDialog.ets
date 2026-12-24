@@ -11,36 +11,36 @@ interface OpenSourceComponent {
 // 许可链接固定到 vpn-cores.lock.json 的实际构建版本；依赖升级时同步核对。
 const OPEN_SOURCE_COMPONENTS: OpenSourceComponent[] = [
   {
-    name: 'libtailscale', license: 'BSD-3-Clause',
-    licenseUrl: 'https://github.com/tailscale/libtailscale/blob/ac7ed43af14e19e1c1810ee9f8319872c6beb412/LICENSE'
+    name: "libtailscale", license: "BSD-3-Clause",
+    licenseUrl: "https://github.com/tailscale/libtailscale/blob/ac7ed43af14e19e1c1810ee9f8319872c6beb412/LICENSE"
   },
   {
-    name: 'Tailscale (tailscale.com)', license: 'BSD-3-Clause',
-    licenseUrl: 'https://github.com/tailscale/tailscale/blob/v1.106.6/LICENSE'
+    name: "Tailscale (tailscale.com)", license: "BSD-3-Clause",
+    licenseUrl: "https://github.com/tailscale/tailscale/blob/v1.106.8/LICENSE"
   },
   {
-    name: 'wireguard-go', license: 'MIT',
-    licenseUrl: 'https://github.com/tailscale/wireguard-go/blob/034eef2a67dc/LICENSE'
+    name: "wireguard-go", license: "MIT",
+    licenseUrl: "https://github.com/tailscale/wireguard-go/blob/037db92a21ff/LICENSE"
   },
   {
-    name: 'Go 标准库', license: 'BSD-3-Clause',
-    licenseUrl: 'https://github.com/golang/go/blob/go1.27.5/LICENSE'
+    name: "Go \u6807\u51c6\u5e93", license: "BSD-3-Clause",
+    licenseUrl: "https://github.com/golang/go/blob/go1.27.5/LICENSE"
   },
   {
-    name: 'gVisor (netstack)', license: 'Apache-2.0 / BSD-3-Clause',
-    licenseUrl: 'https://github.com/google/gvisor/blob/0303b2605d5e/LICENSE'
+    name: "gVisor (netstack)", license: "Apache-2.0 / BSD-3-Clause",
+    licenseUrl: "https://github.com/google/gvisor/blob/0303b2605d5e/LICENSE"
   },
   {
-    name: 'golang.org/x/net', license: 'BSD-3-Clause',
-    licenseUrl: 'https://go.googlesource.com/net/+/refs/tags/v0.62.0/LICENSE'
+    name: "golang.org/x/net", license: "BSD-3-Clause",
+    licenseUrl: "https://go.googlesource.com/net/+/refs/tags/v0.62.0/LICENSE"
   },
   {
-    name: 'golang.org/x/crypto', license: 'BSD-3-Clause',
-    licenseUrl: 'https://go.googlesource.com/crypto/+/refs/tags/v0.59.0/LICENSE'
+    name: "golang.org/x/crypto", license: "BSD-3-Clause",
+    licenseUrl: "https://go.googlesource.com/crypto/+/refs/tags/v0.59.0/LICENSE"
   },
   {
-    name: 'golang.org/x/sys', license: 'BSD-3-Clause',
-    licenseUrl: 'https://go.googlesource.com/sys/+/refs/tags/v0.50.0/LICENSE'
+    name: "golang.org/x/sys", license: "BSD-3-Clause",
+    licenseUrl: "https://go.googlesource.com/sys/+/refs/tags/v0.50.0/LICENSE"
   }
 ];
 
