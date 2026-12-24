@@ -78,11 +78,10 @@ struct TailnetConnectionTestPanel {
     return '';
   }
 
-  // 最新一轮结果；失败只显示原因，成功显示「延迟 · 路径」。
+  // 最新一轮结果；失败统一显示「连接失败」，原始原因只保留在运行日志；成功显示「延迟 · 路径」。
   private resultText(): string {
-    const error: string = this.tailscaleState.testError;
-    if (error.length > 0) {
-      return this.t('失败：%s').replace('%s', this.t(error));
+    if (this.tailscaleState.testError.length > 0) {
+      return this.t('连接失败');
     }
     if (this.tailscaleState.testLatencyMs <= 0 && this.tailscaleState.testVia.length === 0) {
       return this.t('等待结果');

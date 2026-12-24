@@ -319,7 +319,6 @@ export const MESSAGE_CATALOG: MessageDefinition[] = [
   { source: "第 %s 行：字段重复或为空", key: "ui_line_s_duplicate_or_empty_field" },
   { source: "系统已取消保护（原因 %s）", key: "ui_background_protection_cancelled_reason_s" },
   { source: "系统后台任务申请或查询失败（错误 %s），请重试", key: "ui_could_not_request_or_query_background_task_error_s_please_try_again" },
-  { source: "失败：%s", key: "ui_failed_s" },
   { source: "名称", key: "ui_tailnet_name" },
   { source: "选择授权方式", key: "ui_tailnet_choose_auth_method" },
   { source: "正在获取登录链接，请稍后在浏览器中完成登录", key: "ui_tailnet_getting_login_link" },

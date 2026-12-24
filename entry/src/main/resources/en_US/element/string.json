@@ -967,10 +967,6 @@
       "value": "Could not request or query background task (error %s). Please try again."
     },
     {
-      "name": "ui_failed_s",
-      "value": "Failed: %s"
-    },
-    {
       "name": "ui_security_patch_list",
       "value": "Security patches"
     },
